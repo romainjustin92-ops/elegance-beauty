@@ -19,6 +19,16 @@ h2{font:25px 'Playfair Display',Georgia,serif;margin:0 0 8px}.hint{font-size:12p
 .output{margin-top:30px;display:none}.output.show{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#29211c;color:#f8eee5;padding:20px;font:12px/1.7 Consolas,monospace;overflow-x:auto}
 .notice{margin-top:22px;padding:16px 18px;background:#f4eee7;border-left:3px solid var(--gold);font-size:12px;color:#65584e}
 footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
+
+.photo-section{margin-top:32px;padding-top:26px;border-top:1px solid var(--line)}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.photo-field{border:1px dashed #cdbba9;background:#fff;padding:15px}
+.photo-field input{padding:10px;font-size:12px}
+.preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.preview img{width:82px;height:82px;object-fit:cover;border:1px solid var(--line)}
+.photo-help{font-size:11px;color:var(--muted);margin:5px 0 0}
+@media(max-width:620px){.photo-grid{grid-template-columns:1fr}}
+
 @media(max-width:620px){main{margin:32px auto}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions .btn{width:100%}}
 </style>
 </head>
@@ -37,6 +47,19 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 <div class="field"><label for="email">ADRESSE E-MAIL</label><input id="email" type="email" placeholder="bonjour@monsalon.it"></div>
 <div class="field"><label for="address">ADRESSE DU SALON</label><input id="address" placeholder="Rue, numéro, ville"></div>
 </div>
+
+<div class="photo-section">
+<h2>Photos du salon</h2>
+<p class="hint">Sélectionnez les photos que le client vous a envoyées pour vérifier leur rendu avant de les intégrer au site.</p>
+<div class="photo-grid">
+ <div class="photo-field"><label for="heroPhotos">PHOTO PRINCIPALE</label><input id="heroPhotos" type="file" accept="image/*"><p class="photo-help">Une photo horizontale de bonne qualité.</p><div class="preview" id="heroPreview"></div></div>
+ <div class="photo-field"><label for="teamPhotos">ÉQUIPE / SALON</label><input id="teamPhotos" type="file" accept="image/*" multiple><p class="photo-help">Jusqu’à 4 photos de l’équipe ou de l’intérieur.</p><div class="preview" id="teamPreview"></div></div>
+ <div class="photo-field"><label for="servicePhotos">PRESTATIONS</label><input id="servicePhotos" type="file" accept="image/*" multiple><p class="photo-help">Jusqu’à 6 photos des services réalisés.</p><div class="preview" id="servicePreview"></div></div>
+ <div class="photo-field"><label for="galleryPhotos">GALERIE</label><input id="galleryPhotos" type="file" accept="image/*" multiple><p class="photo-help">Jusqu’à 12 photos pour la galerie.</p><div class="preview" id="galleryPreview"></div></div>
+</div>
+<div class="notice"><strong>Important :</strong> les images sélectionnées sont seulement prévisualisées dans ce navigateur. Elles ne sont pas encore envoyées ni enregistrées sur le site. Pour les publier, il faudra transmettre les fichiers originaux afin de les ajouter à la bibliothèque d’images du site. Ne sélectionnez que des photos dont le salon possède les droits d’utilisation.</div>
+</div>
+
 <div class="actions"><button class="btn" type="button" id="generate">GÉNÉRER LA CONFIGURATION</button><button class="btn secondary" type="button" id="reset">RÉINITIALISER</button></div>
 <div class="output" id="output">
 <h2 style="margin-top:30px">Configuration prête</h2>
@@ -49,6 +72,25 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 </main>
 <footer>Outil interne de préparation · Modèle ÉLÉGANCE Beauty Studio</footer>
 <script>
+
+const photoGroups=[["heroPhotos","heroPreview",1],["teamPhotos","teamPreview",4],["servicePhotos","servicePreview",6],["galleryPhotos","galleryPreview",12]];
+photoGroups.forEach(([inputId,previewId,limit])=>{
+ const input=document.getElementById(inputId);
+ input.addEventListener("change",()=>{
+  const files=Array.from(input.files||[]);
+  const preview=document.getElementById(previewId);
+  preview.innerHTML="";
+  if(files.length>limit){alert("Maximum "+limit+" image(s) pour cette rubrique.");input.value="";return;}
+  files.forEach(file=>{
+   if(!file.type.startsWith("image/"))return;
+   const img=document.createElement("img");
+   img.alt=file.name;
+   img.src=URL.createObjectURL(file);
+   preview.appendChild(img);
+  });
+ });
+});
+
 const ids=["salonName","salonSubtitle","phoneNumber","whatsappNumber","email","address"];
 const get=id=>document.getElementById(id).value.trim();
 function jsString(value){return JSON.stringify(value);}
