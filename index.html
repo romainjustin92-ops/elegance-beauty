@@ -27,7 +27,7 @@ h1{font-size:clamp(50px,5.4vw,78px);line-height:1.07;letter-spacing:-1.6px;margi
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:0 24px;background:var(--ink);border:1px solid var(--ink);color:white;text-transform:uppercase;letter-spacing:1.4px;font-size:9px;transition:.25s;cursor:pointer}
 .btn:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
 .btn.light{background:transparent;color:var(--ink);border-color:#cdb9a6}.btn.light:hover{background:var(--ink);color:white;border-color:var(--ink)}
-.hero-image{position:relative;min-height:690px;overflow:hidden}.hero-image img{position:absolute;inset:0;height:100%;object-position:center}
+.hero-image{position:relative;min-height:690px;overflow:hidden;background:#eee7df}.hero-image img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:center 42%}
 .hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#21171035,transparent 55%)}
 .image-caption{position:absolute;z-index:1;right:30px;bottom:30px;padding:16px 22px;background:#fffdfaeb;font:18px var(--serif);letter-spacing:.3px}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);max-width:1080px;margin:auto;padding:30px 6%;border-bottom:1px solid var(--line);text-align:center}
@@ -52,12 +52,12 @@ h2{font-size:clamp(37px,4vw,54px);line-height:1.17;margin:13px 0 17px;letter-spa
 .contact{background:var(--bg)}.contact-card{max-width:900px;margin:42px auto 0;background:var(--white);border:1px solid var(--line);padding:52px 35px;text-align:center}
 .contact-card>p{max-width:570px;margin:auto;color:var(--muted);font-size:13px;line-height:2}
 .contact-info{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin:27px 0;color:var(--muted);font-size:11px}
-.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.booking-options .btn{min-width:145px}
 footer{background:#28201b;color:#eee4dc;padding:43px 7% 25px;text-align:center}footer .logo{display:inline-block;margin-bottom:18px}footer .logo small{color:#cbb9aa}footer p{font-size:9px;letter-spacing:1px;color:#c5b7aa;margin:5px}
 .float-contact{position:fixed;right:23px;bottom:23px;z-index:25;width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:#287b58;color:white;font-size:23px;box-shadow:0 8px 24px #0002;transition:.2s}.float-contact:hover{transform:translateY(-4px)}
 @media(max-width:900px){.links{gap:17px}.hero-content{padding:70px 7%}.about{gap:45px}.service img{height:220px}}
-@media(max-width:720px){header{height:72px}.nav{padding:0 6%}.menu{display:block}.links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--white);padding:25px 7%;border-bottom:1px solid var(--line);align-items:flex-start;flex-direction:column;gap:20px}.links.open{display:flex}.hero{grid-template-columns:1fr}.hero-content{padding:67px 7% 58px}.hero-image{min-height:450px}.trust{padding:24px 4%}.trust strong{font-size:16px}.trust span{font-size:8px;letter-spacing:1px}section{padding:76px 7%}.about{grid-template-columns:1fr;gap:40px}.about-photo{height:390px;margin-right:12px}.about-copy h3{font-size:32px}.service-grid{grid-template-columns:1fr 1fr}.service img{height:210px}.values{gap:14px}.value{padding:22px 10px}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:210px 165px 165px}.gallery img:first-child{grid-row:span 2}.gallery img:last-child{grid-column:auto}.contact-card{padding:38px 20px}}
-@media(max-width:520px){.topline{font-size:8px;letter-spacing:1.5px}.logo{font-size:23px}h1{font-size:49px}.hero-image{min-height:370px}.trust{grid-template-columns:1fr;gap:15px}.trust div+div{border-left:0;border-top:1px solid var(--line);padding-top:14px}.service-grid{grid-template-columns:1fr}.service img{height:245px}.values{grid-template-columns:1fr;gap:5px}.value{padding:20px 10px}.gallery{grid-template-rows:185px 145px 145px}.contact-info{flex-direction:column;gap:10px}.float-contact{right:15px;bottom:15px;width:50px;height:50px}}
+@media(max-width:720px){header{height:72px}.nav{padding:0 6%}.menu{display:block}.links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--white);padding:25px 7%;border-bottom:1px solid var(--line);align-items:flex-start;flex-direction:column;gap:20px}.links.open{display:flex}.hero{grid-template-columns:1fr}.hero-content{padding:67px 7% 58px}.hero-image{min-height:0;height:auto;aspect-ratio:4/3}.hero-image img{position:relative;inset:auto;width:100%;height:100%;object-fit:contain;object-position:center;background:#eee7df}.trust{padding:24px 4%}.trust strong{font-size:16px}.trust span{font-size:8px;letter-spacing:1px}section{padding:76px 7%}.about{grid-template-columns:1fr;gap:40px}.about-photo{height:390px;margin-right:12px}.about-copy h3{font-size:32px}.service-grid{grid-template-columns:1fr 1fr}.service img{height:210px}.values{gap:14px}.value{padding:22px 10px}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:210px 165px 165px}.gallery img:first-child{grid-row:span 2}.gallery img:last-child{grid-column:auto}.contact-card{padding:38px 20px}}
+@media(max-width:520px){.topline{font-size:8px;letter-spacing:1.5px}.logo{font-size:23px}h1{font-size:49px}.hero-image{min-height:0;height:auto;aspect-ratio:4/3}.hero-image img{position:relative;inset:auto;width:100%;height:100%;object-fit:contain;object-position:center;background:#eee7df}.trust{grid-template-columns:1fr;gap:15px}.trust div+div{border-left:0;border-top:1px solid var(--line);padding-top:14px}.service-grid{grid-template-columns:1fr}.service img{height:245px}.values{grid-template-columns:1fr;gap:5px}.value{padding:20px 10px}.gallery{grid-template-rows:185px 145px 145px}.contact-info{flex-direction:column;gap:10px}.float-contact{right:15px;bottom:15px;width:50px;height:50px}}
 </style>
 </head>
 <body>
@@ -94,7 +94,12 @@ footer{background:#28201b;color:#eee4dc;padding:43px 7% 25px;text-align:center}f
 <section class="soft" id="gallery"><div class="wrap center"><div class="kicker" data-fr="GALERIE" data-it="GALLERIA">GALERIE</div><h2 data-fr="Un aperçu de notre univers." data-it="Uno sguardo al nostro mondo.">Un aperçu de notre univers.</h2><p class="intro" data-fr="Remplacez ces images par les photos authentiques de votre salon et de vos réalisations." data-it="Sostituisci queste immagini con le foto autentiche del tuo salone e dei tuoi lavori.">Remplacez ces images par les photos authentiques de votre salon et de vos réalisations.</p><div class="gallery"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1100&q=85" alt="Décoration de l'institut"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" alt="Manucure"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=85" alt="Maquillage"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1100&q=85" alt="Coiffure et beauté"></div></div></section>
 <div class="statement"><span data-fr="LE TEMPS DE PRENDRE SOIN DE VOUS" data-it="IL TEMPO DI PRENDERTI CURA DI TE">LE TEMPS DE PRENDRE SOIN DE VOUS</span><p data-fr="« La beauté commence au moment où vous décidez d'être vous-même. »" data-it="« La bellezza inizia nel momento in cui scegli di essere te stessa. »">« La beauté commence au moment où vous décidez d'être vous-même. »</p></div>
 <section class="contact" id="contact"><div class="wrap center"><div class="kicker" data-fr="CONTACT & RENDEZ-VOUS" data-it="CONTATTI E APPUNTAMENTI">CONTACT & RENDEZ-VOUS</div><h2 data-fr="Nous serons ravis de vous accueillir." data-it="Saremo felici di accoglierti.">Nous serons ravis de vous accueillir.</h2><p class="intro" data-fr="Une question ou envie de réserver ? Écrivez-nous, nous serons heureux de vous répondre." data-it="Hai una domanda o vuoi prenotare? Scrivici, saremo felici di risponderti.">Une question ou envie de réserver ? Écrivez-nous, nous serons heureux de vous répondre.</p>
-<div class="contact-card"><p data-fr="Contactez-nous pour connaître les disponibilités, les prestations et les informations pratiques." data-it="Contattaci per conoscere disponibilità, servizi e informazioni pratiche.">Contactez-nous pour connaître les disponibilités, les prestations et les informations pratiques.</p><div class="contact-info"><span id="addressText">Adresse du salon à personnaliser</span><span data-fr="Sur rendez-vous" data-it="Su appuntamento">Sur rendez-vous</span></div><div class="contact-actions"><a class="btn" id="bookingButton" href="#contact" data-fr="Demander une réservation" data-it="Richiedi una prenotazione">Demander une réservation</a><a class="btn light" href="mailto:contact@example.com" id="emailButton" data-fr="Envoyer un e-mail" data-it="Invia un'e-mail">Envoyer un e-mail</a></div></div></div></section>
+<div class="contact-card"><p data-fr="Contactez-nous pour connaître les disponibilités, les prestations et les informations pratiques." data-it="Contattaci per conoscere disponibilità, servizi e informazioni pratiche.">Contactez-nous pour connaître les disponibilités, les prestations et les informations pratiques.</p><div class="contact-info"><span id="addressText">Adresse du salon à personnaliser</span><span data-fr="Sur rendez-vous" data-it="Su appuntamento">Sur rendez-vous</span></div><div class="contact-actions booking-options">
+<a class="btn" id="callButton" href="#" data-fr="Appeler" data-it="Chiama">Appeler</a>
+<a class="btn light" id="smsButton" href="#" data-fr="SMS" data-it="SMS">SMS</a>
+<a class="btn" id="bookingButton" href="#" data-fr="WhatsApp" data-it="WhatsApp">WhatsApp</a>
+<a class="btn light" id="emailButton" href="#" data-fr="E-mail" data-it="E-mail">E-mail</a>
+</div></div></div></section>
 </main>
 <footer><a class="logo salon-name" href="#home">ÉLÉGANCE<small>BEAUTY STUDIO</small></a><p>© <span id="year"></span> <span id="footerName">ÉLÉGANCE BEAUTY STUDIO</span> · <span data-fr="Tous droits réservés" data-it="Tutti i diritti riservati">Tous droits réservés</span></p><p data-fr="Site modèle personnalisable" data-it="Sito modello personalizzabile">Site modèle personnalisable</p></footer>
 <a class="float-contact" id="floatingBooking" href="#contact" aria-label="WhatsApp" title="WhatsApp">✆</a>
@@ -103,7 +108,8 @@ footer{background:#28201b;color:#eee4dc;padding:43px 7% 25px;text-align:center}f
 const SITE_CONFIG = {
   salonName: "ÉLÉGANCE",
   salonSubtitle: "BEAUTY STUDIO",
-  whatsappNumber: "", // Exemple : 393331234567, sans + ni espaces
+  phoneNumber: "",     // Exemple : 393331234567, indicatif pays inclus, sans + ni espaces
+  whatsappNumber: "",  // Exemple : 393331234567, indicatif pays inclus, sans + ni espaces
   email: "",           // Exemple : bonjour@monsalon.fr
   address: "Adresse du salon à personnaliser"
 };
@@ -111,19 +117,23 @@ document.querySelectorAll(".salon-name").forEach(el=>{el.childNodes[0].textConte
 document.getElementById("footerName").textContent=SITE_CONFIG.salonName+" "+SITE_CONFIG.salonSubtitle;
 document.getElementById("addressText").textContent=SITE_CONFIG.address;
 document.getElementById("year").textContent=new Date().getFullYear();
-function bookingUrl(){
- const number=SITE_CONFIG.whatsappNumber.replace(/\D/g,"");
- return number ? "https://wa.me/"+number+"?text="+encodeURIComponent("Bonjour, je souhaite prendre rendez-vous.") : "";
+function configureContactLink(id, value, scheme, message){
+ const link=document.getElementById(id);
+ const clean=(value||"").replace(/\s/g,"");
+ if(clean){
+  link.href=scheme==="mailto" ? "mailto:"+clean : scheme+clean+(message ? "?body="+encodeURIComponent(message) : "");
+ }else{
+  link.addEventListener("click",e=>{e.preventDefault();alert("Personnalisez les coordonnées du salon dans SITE_CONFIG avant la mise en ligne.");});
+ }
 }
-function handleBooking(event){
- const url=bookingUrl();
- if(url){event.preventDefault();window.open(url,"_blank","noopener");}
- else {event.preventDefault();alert("Ce modèle doit être personnalisé : ajoutez le numéro WhatsApp du salon dans SITE_CONFIG.");}
-}
-document.getElementById("bookingButton").addEventListener("click",handleBooking);
-document.getElementById("floatingBooking").addEventListener("click",handleBooking);
-const emailLink=document.getElementById("emailButton");
-if(SITE_CONFIG.email){emailLink.href="mailto:"+SITE_CONFIG.email;}else{emailLink.addEventListener("click",e=>{e.preventDefault();alert("Ajoutez l'adresse e-mail du salon dans SITE_CONFIG.");});}
+const bookingMessage="Bonjour, je souhaite prendre rendez-vous. Pouvez-vous m'indiquer vos disponibilités ?";
+const phone=SITE_CONFIG.phoneNumber.replace(/\D/g,"");
+const whatsapp=SITE_CONFIG.whatsappNumber.replace(/\D/g,"");
+configureContactLink("callButton",phone,"tel:");
+configureContactLink("smsButton",phone,"sms:",bookingMessage);
+configureContactLink("bookingButton",whatsapp,"https://wa.me/","Bonjour, je souhaite prendre rendez-vous. Pouvez-vous m'indiquer vos disponibilités ?");
+configureContactLink("emailButton",SITE_CONFIG.email,"mailto");
+configureContactLink("floatingBooking",whatsapp,"https://wa.me/","Bonjour, je souhaite prendre rendez-vous.");
 let language="fr";
 function switchLanguage(){
  language=language==="fr"?"it":"fr";document.documentElement.lang=language;
