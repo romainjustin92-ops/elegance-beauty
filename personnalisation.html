@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personnalisation | ÉLÉGANCE Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2ec;--paper:#fffdfa;--ink:#30251f;--muted:#80736a;--gold:#b18b69;--line:#e9dfd5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;line-height:1.6}
+header{background:var(--ink);color:#fff;padding:22px 6%;text-align:center}
+.brand{font:26px 'Playfair Display',Georgia,serif;letter-spacing:4px;color:#d4b99e}.brand small{display:block;font:9px 'DM Sans',sans-serif;letter-spacing:3px;color:#eee4dc;margin-top:3px}
+main{max-width:900px;margin:48px auto;padding:0 20px}.intro{text-align:center;margin-bottom:32px}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:700}.intro h1{font:clamp(34px,5vw,48px)/1.15 'Playfair Display',Georgia,serif;margin:12px 0}.intro p{max-width:620px;margin:auto;color:var(--muted);font-size:14px}
+.panel{background:var(--paper);border:1px solid var(--line);padding:clamp(22px,5vw,42px);box-shadow:0 15px 50px #3927190a}
+h2{font:25px 'Playfair Display',Georgia,serif;margin:0 0 8px}.hint{font-size:12px;color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:11px;font-weight:700;letter-spacing:.7px}input,textarea{width:100%;border:1px solid var(--line);background:#fff;padding:13px 14px;font:14px 'DM Sans',sans-serif;color:var(--ink);border-radius:0;outline:none}input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:75px;resize:vertical}.help{font-size:11px;color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:14px 21px;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer}.btn.secondary{background:transparent;color:var(--ink);border-color:var(--gold2,#d4b99e)}
+.output{margin-top:30px;display:none}.output.show{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#29211c;color:#f8eee5;padding:20px;font:12px/1.7 Consolas,monospace;overflow-x:auto}
+.notice{margin-top:22px;padding:16px 18px;background:#f4eee7;border-left:3px solid var(--gold);font-size:12px;color:#65584e}
+footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
+@media(max-width:620px){main{margin:32px auto}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="brand">ÉLÉGANCE<small>BEAUTY STUDIO · OUTIL DE PERSONNALISATION</small></div></header>
+<main>
+<div class="intro"><div class="eyebrow">VOTRE MODÈLE · VOTRE CLIENT</div><h1>Personnaliser un site de salon</h1><p>Remplissez les coordonnées du nouveau salon. L’outil prépare automatiquement le bloc de configuration à intégrer dans le site.</p></div>
+<div class="panel">
+<h2>Informations du salon</h2>
+<p class="hint">Les champs peuvent être modifiés à chaque nouveau client. Laissez vide une information qui n’est pas encore disponible.</p>
+<div class="grid">
+<div class="field"><label for="salonName">NOM DU SALON</label><input id="salonName" value="Nom du salon" placeholder="Ex. Bella Estetica"></div>
+<div class="field"><label for="salonSubtitle">SOUS-TITRE / ACTIVITÉ</label><input id="salonSubtitle" value="BEAUTY STUDIO" placeholder="Ex. Beauty & Wellness"></div>
+<div class="field"><label for="phoneNumber">TÉLÉPHONE</label><input id="phoneNumber" type="tel" placeholder="393331234567"><span class="help">Indicatif pays inclus, sans + ni espaces. Exemple Italie : 393331234567.</span></div>
+<div class="field"><label for="whatsappNumber">WHATSAPP</label><input id="whatsappNumber" type="tel" placeholder="393331234567"><span class="help">Peut être identique au numéro de téléphone.</span></div>
+<div class="field"><label for="email">ADRESSE E-MAIL</label><input id="email" type="email" placeholder="bonjour@monsalon.it"></div>
+<div class="field"><label for="address">ADRESSE DU SALON</label><input id="address" placeholder="Rue, numéro, ville"></div>
+</div>
+<div class="actions"><button class="btn" type="button" id="generate">GÉNÉRER LA CONFIGURATION</button><button class="btn secondary" type="button" id="reset">RÉINITIALISER</button></div>
+<div class="output" id="output">
+<h2 style="margin-top:30px">Configuration prête</h2>
+<p class="hint">Copiez ce bloc. Dans index.html, remplacez l’ancien bloc SITE_CONFIG par celui-ci, puis enregistrez la modification sur GitHub.</p>
+<pre id="code"></pre>
+<button class="btn" type="button" id="copy">COPIER LE CODE</button>
+<div class="notice"><strong>À savoir :</strong> cette page prépare les informations, mais ne publie pas automatiquement le site. Pour le moment, les changements doivent encore être intégrés dans index.html puis enregistrés sur GitHub. Ne saisissez pas de mot de passe ni d’information privée ici.</div>
+</div>
+</div>
+</main>
+<footer>Outil interne de préparation · Modèle ÉLÉGANCE Beauty Studio</footer>
+<script>
+const ids=["salonName","salonSubtitle","phoneNumber","whatsappNumber","email","address"];
+const get=id=>document.getElementById(id).value.trim();
+function jsString(value){return JSON.stringify(value);}
+document.getElementById("generate").addEventListener("click",()=>{
+ const config={
+  salonName:get("salonName")||"Nom du salon",
+  salonSubtitle:get("salonSubtitle")||"BEAUTY STUDIO",
+  phoneNumber:get("phoneNumber").replace(/[+\\s().-]/g,""),
+  whatsappNumber:get("whatsappNumber").replace(/[+\\s().-]/g,""),
+  email:get("email"),
+  address:get("address")||"Adresse du salon à personnaliser"
+ };
+ const result="const SITE_CONFIG = {\n"+
+ "  salonName: "+jsString(config.salonName)+",\n"+
+ "  salonSubtitle: "+jsString(config.salonSubtitle)+",\n"+
+ "  phoneNumber: "+jsString(config.phoneNumber)+",\n"+
+ "  whatsappNumber: "+jsString(config.whatsappNumber)+",\n"+
+ "  email: "+jsString(config.email)+",\n"+
+ "  address: "+jsString(config.address)+"\n"+
+ "};";
+ document.getElementById("code").textContent=result;
+ document.getElementById("output").classList.add("show");
+ document.getElementById("output").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+ const code=document.getElementById("code").textContent;
+ try{await navigator.clipboard.writeText(code);document.getElementById("copy").textContent="COPIÉ !";}
+ catch(e){const range=document.createRange();range.selectNodeContents(document.getElementById("code"));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);document.getElementById("copy").textContent="SÉLECTIONNÉ — COPIEZ LE TEXTE";}
+});
+document.getElementById("reset").addEventListener("click",()=>{
+ ids.forEach(id=>document.getElementById(id).value="");
+ document.getElementById("output").classList.remove("show");
+ document.getElementById("copy").textContent="COPIER LE CODE";
+});
+</script>
+</body>
+</html>
