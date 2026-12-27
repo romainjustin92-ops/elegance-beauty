@@ -338,8 +338,8 @@ const SITE_CONFIG = {
 };
 document.querySelectorAll(".salon-name").forEach(el=>{el.childNodes[0].textContent=SITE_CONFIG.salonName;el.querySelector("small").textContent=SITE_CONFIG.salonSubtitle});
 document.getElementById("footerName").textContent=SITE_CONFIG.salonName+" "+SITE_CONFIG.salonSubtitle;
-if(SITE_CONFIG.loyaltyTitle)document.getElementById("loyaltyTitle").textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyTitle]||SITE_CONFIG.loyaltyTitle):SITE_CONFIG.loyaltyTitle;
-if(SITE_CONFIG.loyaltyText)document.getElementById("loyaltyText").textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyText]||SITE_CONFIG.loyaltyText):SITE_CONFIG.loyaltyText;
+if(SITE_CONFIG.loyaltyTitle)document.getElementById("loyaltyTitle").textContent=SITE_CONFIG.loyaltyTitle;
+if(SITE_CONFIG.loyaltyText)document.getElementById("loyaltyText").textContent=SITE_CONFIG.loyaltyText;
 document.getElementById("addressText").textContent=SITE_CONFIG.address;
 document.getElementById("locationAddress").textContent=SITE_CONFIG.address;
 const mapButton=document.getElementById("mapButton");
@@ -443,6 +443,9 @@ function applyLanguage(){
   if(value!==null)el.textContent=value;
  });
  document.getElementById("language").textContent=language.toUpperCase()+" · "+supportedLanguages.filter(x=>x!==language).map(x=>x.toUpperCase()).join(" · ");document.getElementById("language").setAttribute("aria-label",language==="en"?"Change language":language==="it"?"Cambia lingua":"Changer de langue");document.title=language==="en"?"Beauty Studio — Customisable salon website template":language==="it"?"Beauty Studio — Modello personalizzabile per saloni":"ÉLÉGANCE Beauty Studio — Modèle de site personnalisable";
+  const loyaltyTitle=document.getElementById("loyaltyTitle"),loyaltyText=document.getElementById("loyaltyText");
+  if(loyaltyTitle)loyaltyTitle.textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyTitle]||SITE_CONFIG.loyaltyTitle):SITE_CONFIG.loyaltyTitle;
+  if(loyaltyText)loyaltyText.textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyText]||SITE_CONFIG.loyaltyText):SITE_CONFIG.loyaltyText;
 }
 function switchLanguage(){const i=supportedLanguages.indexOf(language);language=supportedLanguages[(i+1)%supportedLanguages.length];applyLanguage();}
 applyLanguage();
