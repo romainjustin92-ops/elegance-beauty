@@ -336,15 +336,15 @@ const SITE_CONFIG = {
 };
 document.querySelectorAll(".salon-name").forEach(el=>{el.childNodes[0].textContent=SITE_CONFIG.salonName;el.querySelector("small").textContent=SITE_CONFIG.salonSubtitle});
 document.getElementById("footerName").textContent=SITE_CONFIG.salonName+" "+SITE_CONFIG.salonSubtitle;
-if(SITE_CONFIG.loyaltyTitle)document.getElementById("loyaltyTitle").textContent=SITE_CONFIG.loyaltyTitle;
-if(SITE_CONFIG.loyaltyText)document.getElementById("loyaltyText").textContent=SITE_CONFIG.loyaltyText;
+if(SITE_CONFIG.loyaltyTitle)document.getElementById("loyaltyTitle").textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyTitle]||SITE_CONFIG.loyaltyTitle):SITE_CONFIG.loyaltyTitle;
+if(SITE_CONFIG.loyaltyText)document.getElementById("loyaltyText").textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyText]||SITE_CONFIG.loyaltyText):SITE_CONFIG.loyaltyText;
 document.getElementById("addressText").textContent=SITE_CONFIG.address;
 document.getElementById("locationAddress").textContent=SITE_CONFIG.address;
 const mapButton=document.getElementById("mapButton");
 if(SITE_CONFIG.address && !SITE_CONFIG.address.includes("personnaliser")){mapButton.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(SITE_CONFIG.address);}else{mapButton.hidden=true;}
 (SITE_CONFIG.openingHours||[]).forEach((hours,i)=>{const el=document.getElementById("hours"+i);if(el)el.textContent=hours||"À préciser";});
 const onlineBooking=document.getElementById("onlineBookingButton");
-if(SITE_CONFIG.bookingUrl){onlineBooking.href=SITE_CONFIG.bookingUrl;onlineBooking.hidden=false;}
+try{const bookingTarget=new URL(SITE_CONFIG.bookingUrl);if(["https:","http:"].includes(bookingTarget.protocol)){onlineBooking.href=bookingTarget.href;onlineBooking.hidden=false;}else{onlineBooking.hidden=true;}}catch{onlineBooking.hidden=true;}
 const socialLinks=[["instagramButton",SITE_CONFIG.instagramUrl],["facebookButton",SITE_CONFIG.facebookUrl]];
 socialLinks.forEach(([id,url])=>{const el=document.getElementById(id);if(url){el.href=url;el.hidden=false;}});
 document.getElementById("year").textContent=new Date().getFullYear();
@@ -438,7 +438,7 @@ function applyLanguage(){
   const value=language==="it"?(el.getAttribute("data-it")||el.getAttribute("data-fr")):language==="en"?(el.getAttribute("data-en")||EN_TRANSLATIONS[el.getAttribute("data-fr")]||el.getAttribute("data-fr")):el.getAttribute("data-fr");
   if(value!==null)el.textContent=value;
  });
- document.getElementById("language").textContent=language.toUpperCase()+" · "+supportedLanguages.filter(x=>x!==language).map(x=>x.toUpperCase()).join(" · ");
+ document.getElementById("language").textContent=language.toUpperCase()+" · "+supportedLanguages.filter(x=>x!==language).map(x=>x.toUpperCase()).join(" · ");document.getElementById("language").setAttribute("aria-label",language==="en"?"Change language":language==="it"?"Cambia lingua":"Changer de langue");document.title=language==="en"?"Beauty Studio — Customisable salon website template":language==="it"?"Beauty Studio — Modello personalizzabile per saloni":"ÉLÉGANCE Beauty Studio — Modèle de site personnalisable";
 }
 function switchLanguage(){const i=supportedLanguages.indexOf(language);language=supportedLanguages[(i+1)%supportedLanguages.length];applyLanguage();}
 applyLanguage();
