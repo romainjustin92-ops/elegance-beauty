@@ -138,7 +138,7 @@ const EN_TRANSLATIONS={"UN INSTANT RIEN QUE POUR VOUS · BEAUTÉ & BIEN-ÊTRE":"
 "Manucure & Onglerie":"Manicure & Nail Care","Maquillage":"Makeup","Coiffure & Styling":"Hair & Styling"};
 const supportedLanguages=["fr","it","en"];
 function detectLanguage(){const browser=(navigator.language||"fr").slice(0,2).toLowerCase();return supportedLanguages.includes(browser)?browser:"fr";}
-let language=detectLanguage();
+let language=(typeof SITE_CONFIG!=="undefined" && ["fr","it","en"].includes(SITE_CONFIG.defaultLanguage))?SITE_CONFIG.defaultLanguage:detectLanguage();
 function applyLanguage(){
  document.documentElement.lang=language;
  document.querySelectorAll("[data-fr]").forEach(el=>{
