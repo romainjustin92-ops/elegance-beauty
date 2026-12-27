@@ -30,6 +30,8 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 @media(max-width:620px){.photo-grid{grid-template-columns:1fr}}
 
 @media(max-width:620px){main{margin:32px auto}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions .btn{width:100%}}
+
+.content-editor{margin-top:24px}.content-editor .grid{margin-top:20px}.content-editor textarea{min-height:100px}
 </style>
 </head>
 <body>
@@ -61,6 +63,26 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 <div class="field"><label for="hours5">SAMEDI</label><input id="hours5" value="À préciser" placeholder="09:00 – 18:00"></div>
 <div class="field"><label for="hours6">DIMANCHE</label><input id="hours6" value="À préciser" placeholder="09:00 – 18:00"></div>
 </div></div>
+
+<div class="panel content-editor"><h2>Contenu avancé du salon</h2><p class="hint">Ces informations apparaîtront dans les sections offres, équipe, avis et informations pratiques. N'indiquez que des données réelles.</p>
+<div class="grid">
+<div class="field"><label for="reviewUrl">LIEN DES AVIS (GOOGLE / PLANITY)</label><input id="reviewUrl" type="url" placeholder="https://..."></div>
+<div class="field"><label for="reviewScore">NOTE MOYENNE RÉELLE</label><input id="reviewScore" placeholder="Ex. 4,8"></div>
+<div class="field"><label for="reviewCount">NOMBRE D'AVIS VÉRIFIÉS</label><input id="reviewCount" placeholder="Ex. 126"></div>
+<div class="field"><label for="spokenLanguages">LANGUES PARLÉES</label><input id="spokenLanguages" placeholder="Ex. Français, italien, anglais"></div>
+<div class="field"><label for="paymentMethods">MOYENS DE PAIEMENT</label><input id="paymentMethods" placeholder="Ex. Espèces, carte, sans contact"></div>
+<div class="field"><label for="transportInfo">ACCÈS / PARKING / ACCESSIBILITÉ</label><input id="transportInfo" placeholder="Ex. Parking à proximité, accès PMR..."></div>
+<div class="field"><label for="promotionTitle">TITRE DE L'OFFRE</label><input id="promotionTitle" placeholder="Ex. Offre découverte"></div>
+<div class="field"><label for="promotionText">DÉTAILS DE L'OFFRE</label><textarea id="promotionText" placeholder="Dates, conditions, prix réel..."></textarea></div>
+<div class="field full"><label for="referralText">PROGRAMME DE PARRAINAGE (FACULTATIF)</label><textarea id="referralText" placeholder="Décrivez les avantages réels ou laissez vide."></textarea></div>
+<div class="field full"><label for="diagnosticText">DIAGNOSTIC / CONSULTATION</label><textarea id="diagnosticText" placeholder="Durée, conditions et tarif éventuel."></textarea></div>
+<div class="field"><label for="cancellationPolicy">POLITIQUE D'ANNULATION</label><textarea id="cancellationPolicy" placeholder="Conditions et délais réellement appliqués."></textarea></div>
+<div class="field"><label for="careersEmail">E-MAIL RECRUTEMENT (FACULTATIF)</label><input id="careersEmail" type="email" placeholder="recrutement@monsalon.it"></div>
+</div></div>
+<div class="panel content-editor"><h2>Équipe & prestations personnalisées</h2><p class="hint">Un membre par ligne : Nom | Fonction | Spécialités | Photo (URL publique) | Présentation. Prestations : Catégorie | Nom | Durée | Prix | Description. Laissez vide si vous préférez garder les exemples du modèle.</p>
+<div class="field"><label for="teamData">MEMBRES DE L'ÉQUIPE</label><textarea id="teamData" rows="5" placeholder="Sofia | Fondatrice | Esthétique, soins visage | images/sofia.jpg | 8 ans d'expérience"></textarea></div>
+<div class="field" style="margin-top:16px"><label for="serviceData">CATALOGUE DES PRESTATIONS</label><textarea id="serviceData" rows="7" placeholder="Ongles | Manucure classique | 45 min | 35 € | Soin et mise en forme"></textarea></div>
+</div>
 <div class="photo-section">
 <h2>Photos du salon</h2>
 <p class="hint">Sélectionnez les photos que le client vous a envoyées pour vérifier leur rendu avant de les intégrer au site.</p>
@@ -104,7 +126,7 @@ photoGroups.forEach(([inputId,previewId,limit])=>{
  });
 });
 
-const ids=["salonName","salonSubtitle","defaultLanguage","phoneNumber","whatsappNumber","email","address","bookingUrl","instagramUrl","facebookUrl","hours0","hours1","hours2","hours3","hours4","hours5","hours6"];
+const ids=["salonName","salonSubtitle","defaultLanguage","phoneNumber","whatsappNumber","email","address","bookingUrl","instagramUrl","facebookUrl","hours0","hours1","hours2","hours3","hours4","hours5","hours6","reviewUrl","reviewScore","reviewCount","spokenLanguages","paymentMethods","transportInfo","promotionTitle","promotionText","referralText","diagnosticText","cancellationPolicy","careersEmail","teamData","serviceData"];
 const get=id=>document.getElementById(id).value.trim();
 function jsString(value){return JSON.stringify(value);}
 document.getElementById("generate").addEventListener("click",()=>{
@@ -119,7 +141,13 @@ document.getElementById("generate").addEventListener("click",()=>{
   bookingUrl:get("bookingUrl"),
   instagramUrl:get("instagramUrl"),
   facebookUrl:get("facebookUrl"),
-  openingHours:[get("hours0"),get("hours1"),get("hours2"),get("hours3"),get("hours4"),get("hours5"),get("hours6")]
+  openingHours:[get("hours0"),get("hours1"),get("hours2"),get("hours3"),get("hours4"),get("hours5"),get("hours6")],
+  reviewUrl:get("reviewUrl"),reviewScore:get("reviewScore"),reviewCount:get("reviewCount"),
+  spokenLanguages:get("spokenLanguages"),paymentMethods:get("paymentMethods"),transportInfo:get("transportInfo"),
+  promotionTitle:get("promotionTitle"),promotionText:get("promotionText"),referralText:get("referralText"),
+  diagnosticText:get("diagnosticText"),cancellationPolicy:get("cancellationPolicy"),careersEmail:get("careersEmail"),
+  teamMembers:get("teamData").split("\n").filter(Boolean).map(line=>{const [name,role,specialties,photo,bio]=line.split("|").map(x=>x.trim());return{name,role,specialties,photo,bio};}),
+  services:get("serviceData").split("\n").filter(Boolean).map(line=>{const [category,name,duration,price,description]=line.split("|").map(x=>x.trim());return{category,name,duration,price,description};})
  };
  const result="const SITE_CONFIG = {\n"+
  "  salonName: "+jsString(config.salonName)+",\n"+
@@ -132,7 +160,21 @@ document.getElementById("generate").addEventListener("click",()=>{
  "  bookingUrl: "+jsString(config.bookingUrl)+",\n"+
  "  instagramUrl: "+jsString(config.instagramUrl)+",\n"+
  "  facebookUrl: "+jsString(config.facebookUrl)+",\n"+
- "  openingHours: "+jsString(config.openingHours)+"\n"+
+ "  openingHours: "+jsString(config.openingHours)+",\n"+
+ "  reviewUrl: "+jsString(config.reviewUrl)+",\n"+
+ "  reviewScore: "+jsString(config.reviewScore)+",\n"+
+ "  reviewCount: "+jsString(config.reviewCount)+",\n"+
+ "  spokenLanguages: "+jsString(config.spokenLanguages)+",\n"+
+ "  paymentMethods: "+jsString(config.paymentMethods)+",\n"+
+ "  transportInfo: "+jsString(config.transportInfo)+",\n"+
+ "  promotionTitle: "+jsString(config.promotionTitle)+",\n"+
+ "  promotionText: "+jsString(config.promotionText)+",\n"+
+ "  referralText: "+jsString(config.referralText)+",\n"+
+ "  diagnosticText: "+jsString(config.diagnosticText)+",\n"+
+ "  cancellationPolicy: "+jsString(config.cancellationPolicy)+",\n"+
+ "  careersEmail: "+jsString(config.careersEmail)+",\n"+
+ "  teamMembers: "+jsString(config.teamMembers)+",\n"+
+ "  services: "+jsString(config.services)+"\n"+
  "};";
  document.getElementById("code").textContent=result;
  document.getElementById("output").classList.add("show");
