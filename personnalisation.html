@@ -77,7 +77,7 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 <div class="field full"><label for="referralText">PROGRAMME DE PARRAINAGE (FACULTATIF)</label><textarea id="referralText" placeholder="Décrivez les avantages réels ou laissez vide."></textarea></div>
 <div class="field full"><label for="diagnosticText">DIAGNOSTIC / CONSULTATION</label><textarea id="diagnosticText" placeholder="Durée, conditions et tarif éventuel."></textarea></div>
 <div class="field"><label for="cancellationPolicy">POLITIQUE D'ANNULATION</label><textarea id="cancellationPolicy" placeholder="Conditions et délais réellement appliqués."></textarea></div>
-<div class="field"><label for="careersEmail">E-MAIL RECRUTEMENT (FACULTATIF)</label><input id="careersEmail" type="email" placeholder="recrutement@monsalon.it"></div>
+<div class="field"><label for="loyaltyTitle">TITRE DU PROGRAMME FIDÉLITÉ</label><input id="loyaltyTitle" placeholder="Ex. Votre fidélité est récompensée"></div><div class="field full"><label for="loyaltyText">AVANTAGES ET CONDITIONS DU PROGRAMME</label><textarea id="loyaltyText" placeholder="Décrivez uniquement les avantages réellement proposés et leurs conditions."></textarea></div>
 </div></div>
 <div class="panel content-editor"><h2>Équipe & prestations personnalisées</h2><p class="hint">Un membre par ligne : Nom | Fonction | Spécialités | Photo (URL publique) | Présentation. Prestations : Catégorie | Nom | Durée | Prix | Description. Laissez vide si vous préférez garder les exemples du modèle.</p>
 <div class="field"><label for="teamData">MEMBRES DE L'ÉQUIPE</label><textarea id="teamData" rows="5" placeholder="Sofia | Fondatrice | Esthétique, soins visage | images/sofia.jpg | 8 ans d'expérience"></textarea></div>
@@ -126,7 +126,7 @@ photoGroups.forEach(([inputId,previewId,limit])=>{
  });
 });
 
-const ids=["salonName","salonSubtitle","defaultLanguage","phoneNumber","whatsappNumber","email","address","bookingUrl","instagramUrl","facebookUrl","hours0","hours1","hours2","hours3","hours4","hours5","hours6","reviewUrl","reviewScore","reviewCount","spokenLanguages","paymentMethods","transportInfo","promotionTitle","promotionText","referralText","diagnosticText","cancellationPolicy","careersEmail","teamData","serviceData"];
+const ids=["salonName","salonSubtitle","defaultLanguage","phoneNumber","whatsappNumber","email","address","bookingUrl","instagramUrl","facebookUrl","hours0","hours1","hours2","hours3","hours4","hours5","hours6","reviewUrl","reviewScore","reviewCount","spokenLanguages","paymentMethods","transportInfo","promotionTitle","promotionText","referralText","diagnosticText","cancellationPolicy","loyaltyTitle","loyaltyText","teamData","serviceData"];
 const get=id=>document.getElementById(id).value.trim();
 function jsString(value){return JSON.stringify(value);}
 document.getElementById("generate").addEventListener("click",()=>{
@@ -145,7 +145,7 @@ document.getElementById("generate").addEventListener("click",()=>{
   reviewUrl:get("reviewUrl"),reviewScore:get("reviewScore"),reviewCount:get("reviewCount"),
   spokenLanguages:get("spokenLanguages"),paymentMethods:get("paymentMethods"),transportInfo:get("transportInfo"),
   promotionTitle:get("promotionTitle"),promotionText:get("promotionText"),referralText:get("referralText"),
-  diagnosticText:get("diagnosticText"),cancellationPolicy:get("cancellationPolicy"),careersEmail:get("careersEmail"),
+  diagnosticText:get("diagnosticText"),cancellationPolicy:get("cancellationPolicy"),loyaltyTitle:get("loyaltyTitle"),loyaltyText:get("loyaltyText"),
   teamMembers:get("teamData").split("\n").filter(Boolean).map(line=>{const [name,role,specialties,photo,bio]=line.split("|").map(x=>x.trim());return{name,role,specialties,photo,bio};}),
   services:get("serviceData").split("\n").filter(Boolean).map(line=>{const [category,name,duration,price,description]=line.split("|").map(x=>x.trim());return{category,name,duration,price,description};})
  };
@@ -172,7 +172,8 @@ document.getElementById("generate").addEventListener("click",()=>{
  "  referralText: "+jsString(config.referralText)+",\n"+
  "  diagnosticText: "+jsString(config.diagnosticText)+",\n"+
  "  cancellationPolicy: "+jsString(config.cancellationPolicy)+",\n"+
- "  careersEmail: "+jsString(config.careersEmail)+",\n"+
+ "  loyaltyTitle: "+jsString(config.loyaltyTitle)+",\n"+
+ "  loyaltyText: "+jsString(config.loyaltyText)+",\n"+
  "  teamMembers: "+jsString(config.teamMembers)+",\n"+
  "  services: "+jsString(config.services)+"\n"+
  "};";
