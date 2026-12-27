@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="ÉLÉGANCE Beauty Studio - Beauty, elegance and wellness.">
+
+<title>ÉLÉGANCE | Beauty Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#faf7f2;
+  --brown:#49362b;
+  --gold:#ae8865;
+  --light:#eee5da;
+  --white:#fff;
+}
+
+* {margin:0;padding:0;box-sizing:border-box;}
+
+html {scroll-behavior:smooth;}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--brown);
+}
+
+h1,h2,h3,.logo {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(250,247,242,.96);
+  border-bottom:1px solid #e9dfd4;
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  text-decoration:none;
+  color:var(--gold);
+  font-size:27px;
+  letter-spacing:5px;
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+nav a {
+  text-decoration:none;
+  color:var(--brown);
+  font-size:13px;
+  transition:.3s;
+}
+
+nav a:hover {color:var(--gold);}
+
+.language {
+  border:1px solid var(--gold);
+  background:transparent;
+  padding:8px 12px;
+  color:var(--brown);
+  cursor:pointer;
+}
+
+.hero {
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  padding:80px 10%;
+  background:
+  linear-gradient(90deg,rgba(30,20,15,.75),rgba(30,20,15,.15)),
+  url("https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2000&q=85")
+  center/cover;
+  color:white;
+}
+
+.hero-content {max-width:590px;}
+
+.subtitle {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font-size:clamp(42px,6vw,72px);
+  line-height:1.15;
+  margin:25px 0;
+}
+
+.hero p {
+  font-size:16px;
+  line-height:1.9;
+  color:#f1e9e1;
+}
+
+.btn {
+  display:inline-block;
+  margin-top:30px;
+  padding:16px 30px;
+  background:var(--gold);
+  color:white;
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.btn:hover {
+  background:#886344;
+  transform:translateY(-3px);
+}
+
+section {
+  padding:90px 10%;
+  text-align:center;
+}
+
+h2 {
+  font-size:42px;
+  margin:18px 0 25px;
+}
+
+.intro {
+  max-width:650px;
+  margin:auto;
+  color:#817267;
+  line-height:1.9;
+}
+
+.services {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+  margin-top:55px;
+}
+
+.service {
+  background:white;
+  padding:45px 28px;
+  border:1px solid #e9dfd4;
+  transition:.3s;
+}
+
+.service:hover {
+  transform:translateY(-7px);
+  box-shadow:0 15px 35px rgba(60,40,25,.08);
+}
+
+.service h3 {
+  font-size:25px;
+  margin:20px 0 15px;
+}
+
+.service p {
+  color:#817267;
+  line-height:1.8;
+  font-size:14px;
+}
+
+.service-icon {
+  font-size:32px;
+  color:var(--gold);
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:45px;
+}
+
+.gallery img {
+  width:100%;
+  height:330px;
+  object-fit:cover;
+  transition:.4s;
+}
+
+.gallery img:hover {
+  transform:scale(1.025);
+}
+
+.contact {
+  background:var(--light);
+}
+
+.contact-box {
+  max-width:700px;
+  margin:35px auto 0;
+}
+
+.contact-box p {
+  line-height:2;
+  color:#75665c;
+}
+
+footer {
+  padding:35px 20px;
+  text-align:center;
+  background:var(--brown);
+  color:white;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.whatsapp {
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:#25D366;
+  color:white;
+  text-decoration:none;
+  border-radius:50px;
+  padding:15px 20px;
+  z-index:99;
+  font-size:13px;
+  box-shadow:0 5px 15px #0002;
+}
+
+@media(max-width:768px) {
+  header {
+    flex-direction:column;
+    gap:18px;
+    padding:18px 5%;
+  }
+
+  nav {
+    gap:14px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  nav a {font-size:12px;}
+
+  .hero {
+    min-height:530px;
+    padding:60px 7%;
+  }
+
+  .services,.gallery {
+    grid-template-columns:1fr;
+  }
+
+  section {padding:65px 7%;}
+
+  h2 {font-size:34px;}
+
+  .gallery img {height:300px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#home" class="logo">ÉLÉGANCE</a>
+
+  <nav>
+    <a href="#home" data-it="Home" data-fr="Accueil">Home</a>
+    <a href="#services" data-it="Servizi" data-fr="Services">Servizi</a>
+    <a href="#gallery" data-it="Galleria" data-fr="Galerie">Galleria</a>
+    <a href="#contact" data-it="Contatti" data-fr="Contact">Contatti</a>
+    <button class="language" onclick="changeLanguage()" id="language">FR</button>
+  </nav>
+</header>
+
+<main>
+
+<div id="home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="subtitle">Beauty • Elegance • Wellness</div>
+
+      <h1 data-it="La tua bellezza, la nostra passione."
+          data-fr="Votre beauté, notre passion.">
+        La tua bellezza, la nostra passione.
+      </h1>
+
+      <p data-it="Scopri un'esperienza di bellezza unica. Prenditi cura di te in un ambiente elegante e rilassante."
+         data-fr="Découvrez une expérience de beauté unique. Prenez soin de vous dans un environnement élégant et relaxant.">
+        Scopri un'esperienza di bellezza unica.
+      </p>
+
+      <a href="#contact" class="btn"
+         data-it="PRENOTA ORA"
+         data-fr="RÉSERVER MAINTENANT">
+        PRENOTA ORA
+      </a>
+    </div>
+  </div>
+
+  <section>
+    <div class="subtitle" data-it="Benvenuti" data-fr="Bienvenue">Benvenuti</div>
+    <h2 data-it="Un momento tutto per te"
+        data-fr="Un moment rien que pour vous">
+      Un momento tutto per te
+    </h2>
+    <p class="intro"
+       data-it="La bellezza nasce dalla cura dei dettagli. Il nostro obiettivo è offrirti servizi professionali e un'esperienza speciale."
+       data-fr="La beauté naît du souci du détail. Notre objectif est de vous offrir des services professionnels et une expérience exceptionnelle.">
+      La bellezza nasce dalla cura dei dettagli.
+    </p>
+  </section>
+</div>
+
+<section id="services">
+  <div class="subtitle" data-it="I nostri servizi" data-fr="Nos services">I nostri servizi</div>
+
+  <h2 data-it="La nostra esperienza" data-fr="Notre savoir-faire">
+    La nostra esperienza
+  </h2>
+
+  <p class="intro"
+     data-it="Trattamenti pensati per valorizzare la tua bellezza."
+     data-fr="Des soins conçus pour révéler votre beauté.">
+    Trattamenti pensati per valorizzare la tua bellezza.
+  </p>
+
+  <div class="services">
+    <div class="service">
+      <div class="service-icon">✧</div>
+      <h3>Manicure</h3>
+      <p data-it="Cura delle mani, unghie e trattamenti estetici."
+         data-fr="Soins des mains, des ongles et traitements esthétiques.">
+        Cura delle mani, unghie e trattamenti estetici.
+      </p>
+    </div>
+
+    <div class="service">
+      <div class="service-icon">✧</div>
+      <h3>Make-up</h3>
+      <p data-it="Valorizziamo la tua bellezza con eleganza."
+         data-fr="Nous sublimons votre beauté avec élégance.">
+        Valorizziamo la tua bellezza con eleganza.
+      </p>
+    </div>
+
+    <div class="service">
+      <div class="service-icon">✧</div>
+      <h3>Hair Styling</h3>
+      <p data-it="Acconciature e trattamenti per i tuoi capelli."
+         data-fr="Coiffures et soins pour vos cheveux.">
+        Acconciature e trattamenti per i tuoi capelli.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="subtitle" data-it="Il nostro mondo" data-fr="Notre univers">Il nostro mondo</div>
+
+  <h2 data-it="Beauty Gallery" data-fr="Galerie beauté">Beauty Gallery</h2>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=85" alt="Beauty salon">
+    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" alt="Manicure">
+    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=85" alt="Hair styling">
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="subtitle" data-it="Contattaci" data-fr="Contactez-nous">Contattaci</div>
+
+  <h2 data-it="Regalati un momento di bellezza"
+      data-fr="Offrez-vous un moment de beauté">
+    Regalati un momento di bellezza
+  </h2>
+
+  <div class="contact-box">
+    <p data-it="Siamo pronti ad accoglierti. Contattaci per informazioni e prenotazioni."
+       data-fr="Nous sommes prêts à vous accueillir. Contactez-nous pour toute information ou réservation.">
+      Siamo pronti ad accoglierti.
+    </p>
+
+    <a href="#" class="btn whatsapp-link"
+       data-it="CONTATTACI SU WHATSAPP"
+       data-fr="CONTACTEZ-NOUS SUR WHATSAPP">
+      CONTATTACI SU WHATSAPP
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 ÉLÉGANCE Beauty Studio · Demo Website
+</footer>
+
+<a href="#" class="whatsapp whatsapp-link">WhatsApp</a>
+
+<script>
+let currentLanguage = "it";
+
+// Sostituire con il numero WhatsApp del cliente.
+// Formato internazionale senza +, spazi o trattini.
+const whatsappNumber = "393XXXXXXXXX";
+
+function changeLanguage() {
+  currentLanguage = currentLanguage === "it" ? "fr" : "it";
+
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll("[data-it]").forEach(element => {
+    element.textContent = element.getAttribute("data-" + currentLanguage);
+  });
+
+  document.getElementById("language").textContent =
+    currentLanguage === "it" ? "FR" : "IT";
+}
+
+document.querySelectorAll(".whatsapp-link").forEach(link => {
+  link.href = "https://wa.me/" + whatsappNumber;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+});
+</script>
+
+</body>
+</html>
