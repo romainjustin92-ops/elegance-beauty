@@ -98,7 +98,8 @@ function jsString(value){return JSON.stringify(value);}
 document.getElementById("generate").addEventListener("click",()=>{
  const config={
   salonName:get("salonName")||"Nom du salon",
-  salonSubtitle:get("salonSubtitle")||"BEAUTY STUDIO",\n  defaultLanguage:get("defaultLanguage")||"fr",
+  salonSubtitle:get("salonSubtitle")||"BEAUTY STUDIO",
+  defaultLanguage:get("defaultLanguage")||"fr",
   phoneNumber:get("phoneNumber").replace(/[+\\s().-]/g,""),
   whatsappNumber:get("whatsappNumber").replace(/[+\\s().-]/g,""),
   email:get("email"),
@@ -106,7 +107,8 @@ document.getElementById("generate").addEventListener("click",()=>{
  };
  const result="const SITE_CONFIG = {\n"+
  "  salonName: "+jsString(config.salonName)+",\n"+
- "  salonSubtitle: "+jsString(config.salonSubtitle)+",\n"+
+ "  salonSubtitle: "+jsString(config.salonSubtitle)+",\\n"+
+ "  defaultLanguage: "+jsString(config.defaultLanguage)+",\\n"+
  "  phoneNumber: "+jsString(config.phoneNumber)+",\n"+
  "  whatsappNumber: "+jsString(config.whatsappNumber)+",\n"+
  "  email: "+jsString(config.email)+",\n"+
