@@ -47,8 +47,20 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 <div class="field"><label for="whatsappNumber">WHATSAPP</label><input id="whatsappNumber" type="tel" placeholder="393331234567"><span class="help">Peut être identique au numéro de téléphone.</span></div>
 <div class="field"><label for="email">ADRESSE E-MAIL</label><input id="email" type="email" placeholder="bonjour@monsalon.it"></div>
 <div class="field"><label for="address">ADRESSE DU SALON</label><input id="address" placeholder="Rue, numéro, ville"></div>
+<div class="field"><label for="bookingUrl">LIEN DE RÉSERVATION EN LIGNE</label><input id="bookingUrl" type="url" placeholder="https://..."><span class="help">Lien Planity ou autre plateforme. Facultatif.</span></div>
+<div class="field"><label for="instagramUrl">INSTAGRAM</label><input id="instagramUrl" type="url" placeholder="https://instagram.com/..."></div>
+<div class="field"><label for="facebookUrl">FACEBOOK</label><input id="facebookUrl" type="url" placeholder="https://facebook.com/..."></div>
 </div>
 
+<div class="panel hours-editor"><h2>Horaires d'ouverture</h2><p class="hint">Indiquez les horaires exacts du salon. Exemple : 09:00 – 18:00 ou Fermé.</p><div class="grid">
+<div class="field"><label for="hours0">LUNDI</label><input id="hours0" value="À préciser" placeholder="09:00 – 18:00"></div>
+<div class="field"><label for="hours1">MARDI</label><input id="hours1" value="À préciser" placeholder="09:00 – 18:00"></div>
+<div class="field"><label for="hours2">MERCREDI</label><input id="hours2" value="À préciser" placeholder="09:00 – 18:00"></div>
+<div class="field"><label for="hours3">JEUDI</label><input id="hours3" value="À préciser" placeholder="09:00 – 18:00"></div>
+<div class="field"><label for="hours4">VENDREDI</label><input id="hours4" value="À préciser" placeholder="09:00 – 18:00"></div>
+<div class="field"><label for="hours5">SAMEDI</label><input id="hours5" value="À préciser" placeholder="09:00 – 18:00"></div>
+<div class="field"><label for="hours6">DIMANCHE</label><input id="hours6" value="À préciser" placeholder="09:00 – 18:00"></div>
+</div></div>
 <div class="photo-section">
 <h2>Photos du salon</h2>
 <p class="hint">Sélectionnez les photos que le client vous a envoyées pour vérifier leur rendu avant de les intégrer au site.</p>
@@ -92,7 +104,7 @@ photoGroups.forEach(([inputId,previewId,limit])=>{
  });
 });
 
-const ids=["salonName","salonSubtitle","defaultLanguage","phoneNumber","whatsappNumber","email","address"];
+const ids=["salonName","salonSubtitle","defaultLanguage","phoneNumber","whatsappNumber","email","address","bookingUrl","instagramUrl","facebookUrl","hours0","hours1","hours2","hours3","hours4","hours5","hours6"];
 const get=id=>document.getElementById(id).value.trim();
 function jsString(value){return JSON.stringify(value);}
 document.getElementById("generate").addEventListener("click",()=>{
@@ -103,16 +115,24 @@ document.getElementById("generate").addEventListener("click",()=>{
   phoneNumber:get("phoneNumber").replace(/[+\\s().-]/g,""),
   whatsappNumber:get("whatsappNumber").replace(/[+\\s().-]/g,""),
   email:get("email"),
-  address:get("address")||"Adresse du salon à personnaliser"
+  address:get("address")||"Adresse du salon à personnaliser",
+  bookingUrl:get("bookingUrl"),
+  instagramUrl:get("instagramUrl"),
+  facebookUrl:get("facebookUrl"),
+  openingHours:[get("hours0"),get("hours1"),get("hours2"),get("hours3"),get("hours4"),get("hours5"),get("hours6")]
  };
  const result="const SITE_CONFIG = {\n"+
  "  salonName: "+jsString(config.salonName)+",\n"+
- "  salonSubtitle: "+jsString(config.salonSubtitle)+",\\n"+
- "  defaultLanguage: "+jsString(config.defaultLanguage)+",\\n"+
+ "  salonSubtitle: "+jsString(config.salonSubtitle)+",\n"+
+ "  defaultLanguage: "+jsString(config.defaultLanguage)+",\n"+
  "  phoneNumber: "+jsString(config.phoneNumber)+",\n"+
  "  whatsappNumber: "+jsString(config.whatsappNumber)+",\n"+
  "  email: "+jsString(config.email)+",\n"+
- "  address: "+jsString(config.address)+"\n"+
+ "  address: "+jsString(config.address)+",\n"+
+ "  bookingUrl: "+jsString(config.bookingUrl)+",\n"+
+ "  instagramUrl: "+jsString(config.instagramUrl)+",\n"+
+ "  facebookUrl: "+jsString(config.facebookUrl)+",\n"+
+ "  openingHours: "+jsString(config.openingHours)+"\n"+
  "};";
  document.getElementById("code").textContent=result;
  document.getElementById("output").classList.add("show");
