@@ -57,6 +57,96 @@ footer{background:#28201b;color:#eee4dc;padding:43px 7% 25px;text-align:center}f
 @media(max-width:900px){.links{gap:17px}.hero-content{padding:70px 7%}.about{gap:45px}.service img{height:220px}}
 @media(max-width:720px){header{height:72px}.nav{padding:0 6%}.menu{display:block}.links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--white);padding:25px 7%;border-bottom:1px solid var(--line);align-items:flex-start;flex-direction:column;gap:20px}.links.open{display:flex}.hero{grid-template-columns:1fr}.hero-content{padding:67px 7% 58px}.hero-image{min-height:0;height:auto;aspect-ratio:4/3}.hero-image img{position:relative;inset:auto;width:100%;height:100%;object-fit:contain;object-position:center;background:#eee7df}.trust{padding:24px 4%}.trust strong{font-size:16px}.trust span{font-size:8px;letter-spacing:1px}section{padding:76px 7%}.about{grid-template-columns:1fr;gap:40px}.about-photo{height:390px;margin-right:12px}.about-copy h3{font-size:32px}.service-grid{grid-template-columns:1fr 1fr}.service img{height:210px}.values{gap:14px}.value{padding:22px 10px}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:210px 165px 165px}.gallery img:first-child{grid-row:span 2}.gallery img:last-child{grid-column:auto}.contact-card{padding:38px 20px}}
 @media(max-width:520px){.topline{font-size:8px;letter-spacing:1.5px}.logo{font-size:23px}h1{font-size:49px}.hero-image{min-height:0;height:auto;aspect-ratio:4/3}.hero-image img{position:relative;inset:auto;width:100%;height:100%;object-fit:contain;object-position:center;background:#eee7df}.trust{grid-template-columns:1fr;gap:15px}.trust div+div{border-left:0;border-top:1px solid var(--line);padding-top:14px}.service-grid{grid-template-columns:1fr}.service img{height:245px}.values{grid-template-columns:1fr;gap:5px}.value{padding:20px 10px}.gallery{grid-template-rows:185px 145px 145px}.contact-info{flex-direction:column;gap:10px}.float-contact{right:15px;bottom:15px;width:50px;height:50px}}
+
+/* PREMIUM REFRESH — hiérarchie visuelle, respiration et confort mobile */
+:root{--bg:#f4efe8;--white:#fffdf9;--ink:#26211d;--muted:#766c63;--gold:#a77c58;--gold2:#cdb59e;--line:#e6ddd3}
+body{background:var(--white);letter-spacing:.01em}
+.topline{padding:10px 15px;background:#26211d;font-size:9px;letter-spacing:3px}
+header{height:88px;background:rgba(255,253,249,.96);border-bottom-color:#e8dfd6}
+.nav{max-width:1380px}
+.logo{font-size:28px;letter-spacing:6px;color:#98704f}
+.links{gap:34px}
+.links a{font-size:10px;letter-spacing:1.8px}
+.language{border-color:#bda48d;padding:9px 13px}
+.hero{grid-template-columns:47% 53%;min-height:730px;background:linear-gradient(115deg,#f4efe8 0%,#f8f4ee 100%)}
+.hero-content{padding-top:110px;padding-bottom:110px}
+.kicker{letter-spacing:3.8px;font-size:9px}
+.hero-content .kicker:before{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin:0 12px 3px 0}
+h1{font-size:clamp(54px,6.1vw,88px);line-height:1.02;letter-spacing:-2.3px;max-width:600px;margin:27px 0}
+.hero-content>p{font-size:14px;line-height:2.05;max-width:430px}
+.hero-image{min-height:730px;background:#ded4c8}
+.hero-image img{object-position:center 42%;filter:saturate(.82)}
+.hero-image:after{background:linear-gradient(90deg,#21171012,transparent 30%),linear-gradient(0deg,#21171042,transparent 52%)}
+.image-caption{right:34px;bottom:34px;padding:18px 25px;font-size:20px;box-shadow:0 12px 35px #21171018}
+.btn{min-height:52px;padding:0 27px;letter-spacing:1.6px;font-size:9px}
+.btn:not(.light){background:#29231e;border-color:#29231e}
+.btn:hover{background:#9d7655;border-color:#9d7655}
+.trust{max-width:1160px;padding-top:37px;padding-bottom:37px}
+.trust strong{font-size:21px}
+.trust span{letter-spacing:2px}
+section{padding:118px 7%}
+h2{font-size:clamp(40px,4.4vw,60px);letter-spacing:-1.1px}
+.intro{font-size:14px;line-height:2.05}
+.about{gap:95px;margin-top:68px}
+.about-photo{height:550px}
+.about-photo:after{border-color:#bda48d}
+.about-copy h3{font-size:42px;letter-spacing:-.7px}
+.about-copy p{font-size:14px;line-height:2.05}
+.soft{background:#f4efe8}
+.service-grid{gap:25px;margin-top:58px}
+.service{border:0;background:#fffdf9;box-shadow:0 8px 32px #3827190a}
+.service img{height:285px}
+.service-body{padding:29px 28px 32px}
+.number{letter-spacing:2.4px}
+.service h3{font-size:29px;letter-spacing:-.4px}
+.service p{font-size:13px;line-height:2}
+.service-link{letter-spacing:1.7px}
+.values{gap:42px;margin-top:62px}
+.value{padding:31px 24px;border-top:1px solid #bda48d}
+.value h3{font-size:25px}
+.value p{font-size:13px;line-height:2}
+.gallery{gap:15px;grid-template-rows:250px 250px;margin-top:55px}
+.gallery img{filter:saturate(.82)}
+.statement{padding:100px 8%;background:#29231e}
+.statement p{font-size:clamp(30px,4vw,49px);letter-spacing:-.4px}
+.contact{background:#f4efe8}
+.contact-card{max-width:960px;padding:60px 42px;border:0;box-shadow:0 16px 55px #3827190c}
+.contact-card>p{font-size:14px;line-height:2}
+.contact-info{font-size:12px}
+footer{padding:52px 7% 29px;background:#26211d}
+.float-contact{width:58px;height:58px;box-shadow:0 10px 28px #0003}
+@media(max-width:900px){
+ .hero{min-height:620px}.hero-image{min-height:620px}.hero-content{padding:80px 7%}
+ .links{gap:18px}.about{gap:50px}.service img{height:235px}
+}
+@media(max-width:720px){
+ header{height:74px}.links{top:74px}.hero{grid-template-columns:1fr;min-height:0}
+ .hero-content{padding:72px 7% 62px}.hero-image{min-height:0;height:auto;aspect-ratio:4/3}
+ .hero-image img{position:relative;inset:auto;height:100%;object-fit:cover}
+ section{padding:82px 7%}.about{gap:42px;margin-top:48px}
+ .about-photo{height:410px}.about-copy h3{font-size:35px}
+ .service-grid{gap:18px}.service img{height:220px}
+ .gallery{grid-template-rows:220px 170px 170px;gap:10px}
+ .contact-card{padding:42px 22px}
+}
+@media(max-width:520px){
+ .topline{font-size:8px;letter-spacing:1.7px}
+ .logo{font-size:24px}.hero-content{padding:61px 7% 52px}
+ h1{font-size:52px;letter-spacing:-1.7px}
+ .hero-image{aspect-ratio:4/3}.hero-image img{object-fit:cover}
+ .trust{padding:27px 5%}
+ section{padding:73px 7%}
+ h2{font-size:41px}
+ .about-photo{height:350px}
+ .service-grid{grid-template-columns:1fr}
+ .service img{height:255px}
+ .values{gap:4px}
+ .gallery{grid-template-rows:185px 145px 145px}
+ .statement{padding:74px 7%}
+ .contact-card{padding:36px 18px}
+ .float-contact{right:15px;bottom:15px;width:52px;height:52px}
+}
+
 </style>
 </head>
 <body>
