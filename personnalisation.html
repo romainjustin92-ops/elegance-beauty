@@ -160,8 +160,8 @@ function validate(){
  const count=get("reviewCount");if(count&&(!/^\d+$/.test(count)||Number(count)<0))errors.push("Le nombre d'avis doit être un nombre entier.");
  if(get("phoneNumber")&&cleanPhone(get("phoneNumber")).length<7)errors.push("Vérifiez le numéro de téléphone.");
  if(get("whatsappNumber")&&cleanPhone(get("whatsappNumber")).length<7)errors.push("Vérifiez le numéro WhatsApp.");
- get("teamData").split("\\n").map(x=>x.trim()).filter(Boolean).forEach((line,i)=>{const parts=line.split("|").map(x=>x.trim());if(parts.length<2||!parts[0]||!parts[1])errors.push("Équipe, ligne "+(i+1)+" : indiquez au minimum Nom | Fonction.");});
- get("serviceData").split("\\n").map(x=>x.trim()).filter(Boolean).forEach((line,i)=>{const parts=line.split("|").map(x=>x.trim());if(parts.length<4||!parts[0]||!parts[1])errors.push("Prestation, ligne "+(i+1)+" : indiquez Catégorie | Nom | Durée | Prix | Description.");});
+ get("teamData").split("\n").map(x=>x.trim()).filter(Boolean).forEach((line,i)=>{const parts=line.split("|").map(x=>x.trim());if(parts.length<2||!parts[0]||!parts[1])errors.push("Équipe, ligne "+(i+1)+" : indiquez au minimum Nom | Fonction.");});
+ get("serviceData").split("\n").map(x=>x.trim()).filter(Boolean).forEach((line,i)=>{const parts=line.split("|").map(x=>x.trim());if(parts.length<4||!parts[0]||!parts[1])errors.push("Prestation, ligne "+(i+1)+" : indiquez Catégorie | Nom | Durée | Prix | Description.");});
  return errors;
 }
 function makeConfig(){
@@ -174,7 +174,7 @@ function makeConfig(){
   phoneNumber:cleanPhone(get("phoneNumber")),whatsappNumber:cleanPhone(get("whatsappNumber")),email:get("email"),address:get("address"),
   bookingUrl:get("bookingUrl"),instagramUrl:get("instagramUrl"),facebookUrl:get("facebookUrl"),playlistUrl:get("playlistUrl"),
   openingHours:Array.from({length:7},(_,i)=>get("hours"+i)),reviewUrl:get("reviewUrl"),reviewScore:get("reviewScore"),reviewCount:get("reviewCount"),
-  testimonials:get("testimonials").split("\\n").map(line=>line.trim()).filter(Boolean).map(line=>{const [text,name,rating]=line.split("|").map(x=>x.trim());return{text,name,rating};}),
+  testimonials:get("testimonials").split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{const [text,name,rating]=line.split("|").map(x=>x.trim());return{text,name,rating};}),
   giftText:get("giftText"),
   spokenLanguages:get("spokenLanguages"),paymentMethods:get("paymentMethods"),transportInfo:get("transportInfo"),
   promotionTitle:get("promotionTitle"),promotionText:get("promotionText"),referralText:get("referralText"),diagnosticText:get("diagnosticText"),
