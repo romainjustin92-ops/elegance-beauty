@@ -1,48 +1,51 @@
-# Élégance Beauty — modèle de site pour salon
+# ÉLÉGANCE BEAUTY — modèle de site pour salons
 
-Modèle statique HTML/CSS/JavaScript destiné aux instituts de beauté et salons. Le dépôt sert de démonstration et de base de travail ; il ne représente pas un salon réel et ne doit pas être livré sans personnalisation.
+Modèle de site vitrine personnalisable pour instituts de beauté, salons de coiffure et professionnels du bien-être. Le site public est une démonstration : il ne représente pas un établissement réel et doit être adapté avant toute utilisation commerciale.
 
-## Pages du projet
-- \`index.html\` — site vitrine et parcours client.
-- \`personnalisation.html\` — assistant de préparation des coordonnées, horaires, prestations et contenus.
-- \`mentions-legales.html\` — trame de mentions légales.
-- \`politique-confidentialite.html\` — trame de confidentialité.
-- \`politique-cookies.html\` — trame d'information sur les cookies et traceurs.
-- \`robots.txt\` et \`sitemap.xml\` — fichiers techniques du site de démonstration.
+## Démonstration
+- Site : https://romainjustin92-ops.github.io/elegance-beauty/
+- Assistant de personnalisation : https://romainjustin92-ops.github.io/elegance-beauty/personnalisation.html
+
+## Fichiers principaux
+- `index.html` : site vitrine.
+- `site-config.js` : configuration du salon (contenus et chemins des photos).
+- `personnalisation.html` : assistant de préparation et d'export des éléments personnalisés.
+- `mentions-legales.html`, `politique-confidentialite.html`, `politique-cookies.html` : modèles à compléter et à faire vérifier.
+- `OFFRE-COMMERCIALE.md` : présentation des offres et tarifs de lancement proposés.
+- `LICENCE-UTILISATION.md` : projet de conditions de licence à faire valider avant utilisation.
 
 ## Parcours de personnalisation
-1. Dupliquer le dépôt ou créer un dépôt client à partir de ce modèle.
-2. Obtenir par écrit les coordonnées, horaires, tarifs, prestations, liens, offres et textes validés par le salon.
-3. Utiliser l'assistant de personnalisation pour préparer le bloc \`SITE_CONFIG\`, puis l'intégrer à \`index.html\`.
-4. Remplacer les images de démonstration par des photos du salon et des réalisations dont l'utilisation est autorisée. L'aperçu photo de l'assistant reste local au navigateur : il ne téléverse aucun fichier.
-5. Vérifier les liens de téléphone, SMS, e-mail, WhatsApp, réseaux sociaux, carte et réservation.
-6. Remplacer ou supprimer chaque avis, note, offre, marque, qualification, prix et témoignage qui n'est pas réel, actuel et autorisé.
-7. Adapter les trois pages d'information légale aux données et pratiques réelles du salon. Faire vérifier les obligations propres au pays d'exploitation par un professionnel compétent.
-8. Tester l'ensemble sur téléphone, tablette et ordinateur, au clavier et avec plusieurs navigateurs.
-9. Configurer un domaine contrôlé par le client, vérifier HTTPS, les redirections, les liens et l'indexation souhaitée.
-10. Remettre les fichiers, accès, consignes de mise à jour, périmètre de support et modalités de maintenance.
+1. Créer une copie indépendante du modèle pour le salon concerné.
+2. Collecter et faire valider par écrit l'identité, les coordonnées, horaires, prestations, prix, langues, liens et textes.
+3. Utiliser l'assistant de personnalisation pour préparer le fichier de configuration et les images.
+4. Installer le fichier `site-config.js` exporté à la racine du site client et placer le dossier `photos/` à la racine en conservant les noms de fichiers.
+5. Remplacer les images de démonstration par des photos du salon et des réalisations dont le client détient les droits ou les autorisations nécessaires.
+6. Vérifier les contenus dans les trois langues. Les textes spécifiques au salon doivent être fournis/traduits et relus : ils ne sont pas automatiquement traduits.
+7. Adapter les pages légales à l'entreprise, à son pays, à son hébergeur, aux outils et aux traitements réellement utilisés. Ces pages sont des modèles, pas des conseils juridiques.
+8. Tester tous les liens, boutons, formulaires, photos et affichages sur mobile, tablette et ordinateur.
+9. Configurer un domaine contrôlé par le client, HTTPS, les métadonnées, le sitemap et l'indexation souhaitée.
+10. Remettre les fichiers, la licence, les accès convenus, les consignes et le périmètre du support.
 
-## Fonctionnalités et limites techniques
-- Le site est statique : aucune base de données, aucun compte client, aucun paiement ni agenda de réservation intégré.
-- Le formulaire prépare un e-mail via l'application de messagerie du visiteur ; il ne transmet pas les données à un serveur du site et ne confirme pas un rendez-vous.
-- Un lien externe de réservation peut être affiché si le salon fournit un service tiers.
-- Les images choisies dans l'assistant sont seulement prévisualisées dans le navigateur ; elles ne sont ni stockées ni publiées.
-- Les textes anglais ne sont pas encore traduits intégralement : lorsqu'une traduction manque, le site affiche le texte français. Faire relire et compléter les traductions avant de présenter le site comme entièrement multilingue.
-- Les pages légales sont des trames, pas des avis juridiques ni des documents prêts à publier.
-- Les ressources distantes, dont Google Fonts et Unsplash, peuvent transmettre des données techniques aux fournisseurs. Vérifier les licences, la confidentialité et les obligations de consentement applicables.
-- Le site de démonstration utilise une directive \`noindex\` afin d'éviter l'indexation de contenus génériques. Pour un site client final, décider de l'indexation et adapter les métadonnées, le sitemap et le fichier robots en conséquence.
+## Fonctionnalités et limites à communiquer au client
+- Site statique HTML/CSS/JavaScript : pas de base de données ni d'espace client.
+- Le parcours de demande de rendez-vous ouvre l'application e-mail du visiteur ; il ne constitue pas un agenda automatisé et ne confirme pas automatiquement un rendez-vous.
+- Un service externe de réservation peut être relié si le salon en possède un.
+- L'assistant prépare un export local. Les photos choisies sont intégrées à l'archive ZIP générée par le navigateur ; elles ne sont pas envoyées à un serveur par l'assistant.
+- Les pages légales sont des trames à compléter et à faire vérifier.
+- Les ressources distantes (par exemple polices et images) doivent être contrôlées pour leurs licences, leur disponibilité et leurs implications en matière de confidentialité.
+- La démonstration reste en `noindex`. Ne modifier l'indexation qu'après personnalisation et contrôle du site client.
 
 ## Contrôle qualité avant livraison
-- [ ] Identité, logo, coordonnées, horaires et langue vérifiés.
-- [ ] Catalogue, prix, durées, conditions et offres validés par le salon.
-- [ ] Photos et polices utilisées avec les droits nécessaires.
-- [ ] Avis et notes authentiques, avec source et autorisation si nécessaire.
-- [ ] Formulaire et chaque canal de contact testés.
-- [ ] Pages légales et politique cookies complétées et validées.
-- [ ] Cookies, scripts et services tiers audités ; consentement configuré si nécessaire.
-- [ ] Navigation clavier, contrastes, textes alternatifs et affichage mobile contrôlés.
-- [ ] Domaine, HTTPS, indexation et liens de partage vérifiés.
-- [ ] Accès, fichiers, licence, support et maintenance remis par écrit.
+- [ ] Nom, identité visuelle, coordonnées, horaires et langue vérifiés.
+- [ ] Prestations, prix, durées, offres et conditions validés par le salon.
+- [ ] Photos, logos, polices, témoignages et marques utilisés avec les droits nécessaires.
+- [ ] Traductions FR/IT/EN relues par une personne compétente.
+- [ ] Téléphone, e-mail, WhatsApp, réseaux sociaux, carte et réservation testés.
+- [ ] Pages légales et cookies adaptées aux pratiques réelles.
+- [ ] Scripts, cookies et services tiers vérifiés ; consentement configuré si nécessaire.
+- [ ] Navigation clavier, contrastes, textes alternatifs et affichage responsive contrôlés.
+- [ ] Domaine, HTTPS, indexation et partage vérifiés.
+- [ ] Licence, fichiers, accès, support et maintenance remis par écrit.
 
-## Licence, vente et responsabilité
-Le dépôt ne fournit pas encore de contrat de licence commerciale ni de cession de droits individualisée. Avant toute vente, définir par écrit le périmètre d'utilisation, le nombre de sites autorisés, les droits sur les images, polices et ressources tierces, les modifications, l'hébergement, la maintenance, le support et les responsabilités. Ne jamais revendre des photos, avis ou contenus tiers sans autorisation.
+## Vente
+Présenter séparément la licence du modèle, la prestation de personnalisation et toute maintenance récurrente. Les prix de lancement figurant dans `OFFRE-COMMERCIALE.md` sont des propositions commerciales à tester, et non des tarifs de marché certifiés. Faire valider la licence et les documents contractuels selon le pays de vente.
