@@ -222,7 +222,7 @@ section{padding:115px 7%}h2{font-size:clamp(40px,4.5vw,60px);letter-spacing:-1.3
 <div class="topline" data-fr="UN INSTANT RIEN QUE POUR VOUS · BEAUTÉ & BIEN-ÊTRE" data-it="UN MOMENTO TUTTO PER TE · BELLEZZA E BENESSERE">UN INSTANT RIEN QUE POUR VOUS · BEAUTÉ & BIEN-ÊTRE</div>
 <header><div class="nav">
 <a class="logo salon-name" href="#home">ÉLÉGANCE<small>BEAUTY STUDIO</small></a>
-<button class="menu" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+<button class="menu" type="button" aria-label="Ouvrir le menu" aria-controls="navLinks" aria-expanded="false" onclick="toggleMenu()">☰</button>
 <nav class="links" id="navLinks">
 <a href="#home" data-fr="Accueil" data-it="Home">Accueil</a>
 <a href="#about" data-fr="L'institut" data-it="Lo studio">L'institut</a>
@@ -450,10 +450,15 @@ function applyLanguage(){
 }
 function switchLanguage(){const i=supportedLanguages.indexOf(language);language=supportedLanguages[(i+1)%supportedLanguages.length];applyLanguage();}
 applyLanguage();
+function closeMenu(){
+ const nav=document.getElementById("navLinks"),btn=document.querySelector(".menu");
+ nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.textContent="☰";
+}
 function toggleMenu(){
  const nav=document.getElementById("navLinks"),btn=document.querySelector(".menu"),open=nav.classList.toggle("open");
  btn.setAttribute("aria-expanded",String(open));btn.textContent=open?"×":"☰";
 }
-document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>{document.getElementById("navLinks").classList.remove("open");document.querySelector(".menu").setAttribute("aria-expanded","false");document.querySelector(".menu").textContent="☰";}));
+document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",closeMenu));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
 </script>
 </body></html>
