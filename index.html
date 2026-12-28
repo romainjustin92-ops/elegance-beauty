@@ -464,6 +464,9 @@ if(SITE_CONFIG.testimonials&&SITE_CONFIG.testimonials.length){
   card.append(stars,quote,author);reviewGrid.insertBefore(card,reviewActions);
  });
 }else{reviewGrid.querySelectorAll(".review-card").forEach(card=>card.hidden=true);}
+const reviewScoreEl=document.getElementById("reviewScore"),reviewCountEl=document.getElementById("reviewCount");
+if(reviewScoreEl)reviewScoreEl.hidden=!String(SITE_CONFIG.reviewScore||"").trim();
+if(reviewCountEl){reviewCountEl.textContent=SITE_CONFIG.reviewCount?SITE_CONFIG.reviewCount+" avis clients":"";reviewCountEl.hidden=!String(SITE_CONFIG.reviewCount||"").trim();}
 const reviewSummary=reviewGrid?.querySelector(".review-summary");
 if(reviewSummary)reviewSummary.hidden=!(SITE_CONFIG.reviewScore||SITE_CONFIG.reviewCount);
 const reviewsSection=document.getElementById("reviews");
@@ -606,7 +609,7 @@ function applyLanguage(){
   const loyaltyTitle=document.getElementById("loyaltyTitle"),loyaltyText=document.getElementById("loyaltyText");
   if(loyaltyTitle)loyaltyTitle.textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyTitle]||SITE_CONFIG.loyaltyTitle):language==="it"?(IT_TRANSLATIONS[SITE_CONFIG.loyaltyTitle]||SITE_CONFIG.loyaltyTitle):SITE_CONFIG.loyaltyTitle;
   if(loyaltyText)loyaltyText.textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyText]||SITE_CONFIG.loyaltyText):language==="it"?(IT_TRANSLATIONS[SITE_CONFIG.loyaltyText]||IT_TRANSLATIONS[document.querySelector("#loyaltyText")?.textContent]||SITE_CONFIG.loyaltyText):SITE_CONFIG.loyaltyText;
-  const dynamicTexts=[["reviewCount",SITE_CONFIG.reviewCount,"Vos avis comptent"]];
+  const dynamicTexts=[];
   dynamicTexts.forEach(([id,configured,fallback])=>{
    const el=document.getElementById(id);if(!el)return;
    const source=configured||fallback;
