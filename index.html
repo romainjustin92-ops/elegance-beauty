@@ -439,7 +439,7 @@ if(SITE_CONFIG.reviewScore)setText("reviewScore",SITE_CONFIG.reviewScore+" / 5",
 if(SITE_CONFIG.reviewCount)setText("reviewCount",SITE_CONFIG.reviewCount+" avis clients","");
 if(SITE_CONFIG.reviewUrl){const rl=document.getElementById("reviewLink");rl.href=SITE_CONFIG.reviewUrl;rl.hidden=false;}
 if(SITE_CONFIG.playlistUrl){const pl=document.getElementById("playlistButton");pl.href=SITE_CONFIG.playlistUrl;pl.hidden=false;}
-const safePhotoUrl=value=>{if(!value)return "";try{const url=new URL(value,window.location.href);return ["https:","http:"].includes(url.protocol)||url.startsWith("photos/")?url.href:"";}catch{return "";}};
+const safePhotoUrl=value=>{if(!value)return "";try{const url=new URL(value,window.location.href);return ["https:","http:"].includes(url.protocol)?url.href:"";}catch{return "";}};
 Object.entries(SITE_CONFIG.images||{}).forEach(([key,value])=>{const img=document.querySelector('[data-config-image="'+key+'"]');const src=safePhotoUrl(value);if(img&&src){img.src=src;img.removeAttribute("srcset");}});
 if(SITE_CONFIG.teamMembers&&SITE_CONFIG.teamMembers.length){
  const grid=document.querySelector(".team-grid");grid.replaceChildren();
