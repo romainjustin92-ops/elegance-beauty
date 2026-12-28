@@ -84,9 +84,9 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 <div class="field"><label for="cancellationPolicy">POLITIQUE D'ANNULATION</label><textarea id="cancellationPolicy" placeholder="Conditions et délais réellement appliqués."></textarea></div>
 <div class="field"><label for="loyaltyTitle">TITRE DU PROGRAMME FIDÉLITÉ</label><input id="loyaltyTitle" placeholder="Ex. Votre fidélité est récompensée"></div><div class="field full"><label for="loyaltyText">AVANTAGES ET CONDITIONS DU PROGRAMME</label><textarea id="loyaltyText" placeholder="Décrivez uniquement les avantages réellement proposés et leurs conditions."></textarea></div>
 </div></div>
-<div class="panel content-editor"><h2>Équipe & prestations personnalisées</h2><p class="hint">Un membre par ligne : Nom | Fonction | Spécialités | Photo (URL publique facultative) | Présentation. Si la photo est vide, le site utilise les photos ÉQUIPE 1 à 3 sélectionnées plus haut. Prestations : Catégorie | Nom | Durée | Prix | Description.</p>
-<div class="field"><label for="teamData">MEMBRES DE L'ÉQUIPE</label><textarea id="teamData" rows="5" placeholder="Sofia | Fondatrice | Esthétique, soins visage | https://... | 8 ans d'expérience"></textarea></div>
-<div class="field" style="margin-top:16px"><label for="serviceData">CATALOGUE DES PRESTATIONS</label><textarea id="serviceData" rows="7" placeholder="Ongles | Manucure classique | 45 min | 35 € | Soin et mise en forme"></textarea></div>
+<div class="panel content-editor"><h2>Équipe & prestations personnalisées</h2><p class="hint">Un membre par ligne : Nom | Fonction FR | Spécialités FR | Photo (URL publique facultative) | Présentation FR | Fonction IT | Fonction EN | Spécialités IT | Spécialités EN | Présentation IT | Présentation EN. Prestations : Catégorie FR | Nom FR | Durée | Prix | Description FR | Catégorie IT | Catégorie EN | Nom IT | Nom EN | Description IT | Description EN. Les champs IT/EN sont facultatifs : à défaut, le texte FR reste affiché.</p>
+<div class="field"><label for="teamData">MEMBRES DE L'ÉQUIPE</label><textarea id="teamData" rows="5" placeholder="Sofia | Fondatrice | Esthétique, soins visage | https://... | 8 ans d'expérience | Fondatrice | Founder | Estetica, viso | Beauty, skincare | 8 anni di esperienza | 8 years of experience"></textarea></div>
+<div class="field" style="margin-top:16px"><label for="serviceData">CATALOGUE DES PRESTATIONS</label><textarea id="serviceData" rows="7" placeholder="Ongles | Manucure classique | 45 min | 35 € | Soin et mise en forme | Unghie | Nails | Manicure classica | Classic manicure | Cura e limatura | Nail care and shaping"></textarea></div>
 </div>
 <div class="photo-section">
 <h2>Photographies du salon</h2>
@@ -166,8 +166,8 @@ function validate(){
  return errors;
 }
 function makeConfig(){
- const teamMembers=get("teamData").split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{const [name,role,specialties,photo,bio]=line.split("|").map(x=>x.trim());return{name,role,specialties,photo,bio};});
- const services=get("serviceData").split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{const [category,name,duration,price,description]=line.split("|").map(x=>x.trim());return{category,name,duration,price,description};});
+ const teamMembers=get("teamData").split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{const v=line.split("|").map(x=>x.trim());const [name,role,specialties,photo,bio,roleIt,roleEn,specialtiesIt,specialtiesEn,bioIt,bioEn]=v;return{name,role:{fr:role||"",it:roleIt||role||"",en:roleEn||role||""},specialties:{fr:specialties||"",it:specialtiesIt||specialties||"",en:specialtiesEn||specialties||""},photo,bio:{fr:bio||"",it:bioIt||bio||"",en:bioEn||bio||""}};});
+ const services=get("serviceData").split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{const v=line.split("|").map(x=>x.trim());const [category,name,duration,price,description,categoryIt,categoryEn,nameIt,nameEn,descriptionIt,descriptionEn]=v;return{category:{fr:category||"",it:categoryIt||category||"",en:categoryEn||category||""},name:{fr:name||"",it:nameIt||name||"",en:nameEn||name||""},duration,price,description:{fr:description||"",it:descriptionIt||description||"",en:descriptionEn||description||""}};});
  const images={};
  photoKeys.forEach(key=>{if(photoFiles[key])images[key]="photos/"+key+"."+safeFileName(photoFiles[key]);});
  return {
