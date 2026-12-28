@@ -443,9 +443,9 @@ const safePhotoUrl=value=>{if(!value)return "";try{const url=new URL(value,windo
 Object.entries(SITE_CONFIG.images||{}).forEach(([key,value])=>{const img=document.querySelector('[data-config-image="'+key+'"]');const src=safePhotoUrl(value);if(img&&src){img.src=src;img.removeAttribute("srcset");}});
 if(SITE_CONFIG.teamMembers&&SITE_CONFIG.teamMembers.length){
  const grid=document.querySelector(".team-grid");grid.replaceChildren();
- SITE_CONFIG.teamMembers.forEach(member=>{
+ SITE_CONFIG.teamMembers.forEach((member,index)=>{
   const card=document.createElement("article");card.className="team-card";
-  const photo=safePhotoUrl(member.photo);
+  const photo=safePhotoUrl(member.photo||(SITE_CONFIG.images||{})["team"+(index+1)]);
   if(photo){const img=document.createElement("img");img.src=photo;img.alt=member.name?("Portrait de "+member.name):"Membre de l'équipe";img.loading="lazy";img.decoding="async";card.appendChild(img);}
   else{const placeholder=document.createElement("div");placeholder.className="team-placeholder";placeholder.textContent="✧";card.appendChild(placeholder);}
   const body=document.createElement("div");
