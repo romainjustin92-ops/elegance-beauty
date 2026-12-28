@@ -408,6 +408,8 @@ document.querySelectorAll(".salon-name").forEach(el=>{el.childNodes[0].textConte
 document.getElementById("footerName").textContent=SITE_CONFIG.salonName+" "+SITE_CONFIG.salonSubtitle;
 if(SITE_CONFIG.loyaltyTitle)document.getElementById("loyaltyTitle").textContent=SITE_CONFIG.loyaltyTitle;
 if(SITE_CONFIG.loyaltyText)document.getElementById("loyaltyText").textContent=SITE_CONFIG.loyaltyText;
+const localizedValue=(value,lang=document.documentElement.lang||"fr")=>{if(value&&typeof value==="object"&&!Array.isArray(value))return String(value[lang]||value.fr||"");return String(value??"");};
+const setLocalized=(el,value)=>{el.__localizedValue=value;el.setAttribute("data-localized-field","");el.textContent=localizedValue(value);};
 const cleanAddress=(SITE_CONFIG.address||"").trim();
 const hasAddress=!!cleanAddress&&!/personnaliser|à préciser|adresse du salon/i.test(cleanAddress);
 const addressText=document.getElementById("addressText");
@@ -489,8 +491,8 @@ if(SITE_CONFIG.testimonials&&SITE_CONFIG.testimonials.length){
   const stars=document.createElement("div");stars.className="stars";
   const rating=Number(item.rating);stars.textContent=rating>=1&&rating<=5?"★".repeat(rating):"";
   if(!stars.textContent)stars.hidden=true;
-  const quote=document.createElement("p");quote.textContent="« "+(item.text||"")+" »";
-  const author=document.createElement("span");author.textContent=item.name||"Cliente anonyme";
+  const quote=document.createElement("p");setLocalized(quote,item.text||"");
+  const author=document.createElement("span");setLocalized(author,item.name||"Cliente anonyme");
   card.append(stars,quote,author);reviewGrid.insertBefore(card,reviewActions);
  });
 }else{reviewGrid.querySelectorAll(".review-card").forEach(card=>card.hidden=true);}
@@ -512,9 +514,9 @@ if(SITE_CONFIG.teamMembers&&SITE_CONFIG.teamMembers.length){
   if(photo){const img=document.createElement("img");img.src=photo;img.alt=member.name?("Portrait de "+member.name):"Membre de l'équipe";img.loading="lazy";img.decoding="async";card.appendChild(img);}
   else{const placeholder=document.createElement("div");placeholder.className="team-placeholder";placeholder.textContent="✧";card.appendChild(placeholder);}
   const body=document.createElement("div");
-  const role=document.createElement("span");role.textContent=member.role||"ÉQUIPE";
-  const name=document.createElement("h3");name.textContent=member.name||"Membre de l'équipe";
-  const bio=document.createElement("p");bio.textContent=member.bio||member.specialties||"";
+  const role=document.createElement("span");setLocalized(role,member.role||"ÉQUIPE");
+  const name=document.createElement("h3");setLocalized(name,member.name||"Membre de l'équipe");
+  const bio=document.createElement("p");setLocalized(bio,member.bio||member.specialties||"");
   body.append(role,name,bio);card.appendChild(body);grid.appendChild(card);
  });
 }
@@ -526,16 +528,16 @@ if(SITE_CONFIG.services&&SITE_CONFIG.services.length){
   const details=document.createElement("details");details.className="catalog-card";
   const summary=document.createElement("summary");
   const number=document.createElement("span");number.textContent=String(i+1).padStart(2,"0");
-  const title=document.createElement("b");title.textContent=category;
+  const title=document.createElement("b");setLocalized(title,category);
   const toggle=document.createElement("i");toggle.textContent="+";
   summary.append(number,title,toggle);details.appendChild(summary);
   items.forEach(item=>{
    const line=document.createElement("div");line.className="service-line";
-   const info=document.createElement("div");const name=document.createElement("b");name.textContent=item.name||"Prestation";
+   const info=document.createElement("div");const name=document.createElement("b");setLocalized(name,item.name||"Prestation");
    const duration=document.createElement("small");duration.textContent=item.duration||"Durée à préciser";
    info.append(name,duration);const price=document.createElement("strong");price.textContent=item.price||"Sur devis";
    line.append(info,price);
-   if(item.description){const description=document.createElement("p");description.className="service-description";description.textContent=item.description;line.appendChild(description);}
+   if(item.description){const description=document.createElement("p");description.className="service-description";setLocalized(description,item.description);line.appendChild(description);}
    details.appendChild(line);
   });
   catalog.appendChild(details);
@@ -796,12 +798,9 @@ function applyLanguage(){
   const loyaltyTitle=document.getElementById("loyaltyTitle"),loyaltyText=document.getElementById("loyaltyText");
   if(loyaltyTitle)loyaltyTitle.textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyTitle]||SITE_CONFIG.loyaltyTitle):language==="it"?(IT_TRANSLATIONS[SITE_CONFIG.loyaltyTitle]||SITE_CONFIG.loyaltyTitle):SITE_CONFIG.loyaltyTitle;
   if(loyaltyText)loyaltyText.textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyText]||SITE_CONFIG.loyaltyText):language==="it"?(IT_TRANSLATIONS[SITE_CONFIG.loyaltyText]||IT_TRANSLATIONS[document.querySelector("#loyaltyText")?.textContent]||SITE_CONFIG.loyaltyText):SITE_CONFIG.loyaltyText;
-  const dynamicTexts=[];
-  dynamicTexts.forEach(([id,configured,fallback])=>{
-   const el=document.getElementById(id);if(!el)return;
-   const source=configured||fallback;
-   el.textContent=language==="it"?(IT_TRANSLATIONS[source]||source):language==="en"?(EN_TRANSLATIONS[source]||source):source;
-  });
+  document.querySelectorAll("[data-localized-field]").forEach(el=>{el.textContent=localizedValue(el.__localizedValue,language);});
+  const localizedIds=[["giftText","giftText"],["promotionTitle","promotionTitle"],["promotionText","promotionText"],["referralText","referralText"],["diagnosticText","diagnosticText"],["cancellationText","cancellationPolicy"],["loyaltyTitle","loyaltyTitle"],["loyaltyText","loyaltyText"],["spokenLanguages","spokenLanguages"],["paymentMethods","paymentMethods"],["transportInfo","transportInfo"]];
+  localizedIds.forEach(([id,key])=>{const el=document.getElementById(id);if(el&&SITE_CONFIG[key])el.textContent=localizedValue(SITE_CONFIG[key],language);});
   (SITE_CONFIG.openingHours||[]).forEach((value,i)=>{
    const el=document.getElementById("hours"+i);if(el&&String(value||"").trim()){const source=String(value).trim();el.textContent=language==="it"?(IT_TRANSLATIONS[source]||source):language==="en"?(EN_TRANSLATIONS[source]||source):source;}
   });
