@@ -137,6 +137,8 @@ photoKeys.forEach(key=>{
   if(!file){delete photoFiles[key];return;}
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("Choisissez une image JPG, PNG ou WebP.");input.value="";delete photoFiles[key];return;}
   if(file.size>8*1024*1024){alert("Chaque image doit faire 8 Mo maximum. Compressez-la avant de continuer.");input.value="";delete photoFiles[key];return;}
+  const total=Object.entries(photoFiles).reduce((sum,[existingKey,existingFile])=>sum+(existingKey===key?0:existingFile.size),0)+file.size;
+  if(total>40*1024*1024){alert("Le poids total des photos ne doit pas dépasser 40 Mo pour garder un pack facile à transférer.");input.value="";delete photoFiles[key];return;}
   photoFiles[key]=file;
   const img=document.createElement("img");img.alt=file.name;img.src=URL.createObjectURL(file);preview.appendChild(img);
  });
@@ -155,6 +157,8 @@ function validate(){
  const count=get("reviewCount");if(count&&(!/^\d+$/.test(count)||Number(count)<0))errors.push("Le nombre d'avis doit être un nombre entier.");
  if(get("phoneNumber")&&cleanPhone(get("phoneNumber")).length<7)errors.push("Vérifiez le numéro de téléphone.");
  if(get("whatsappNumber")&&cleanPhone(get("whatsappNumber")).length<7)errors.push("Vérifiez le numéro WhatsApp.");
+ get("teamData").split("\\n").map(x=>x.trim()).filter(Boolean).forEach((line,i)=>{const parts=line.split("|").map(x=>x.trim());if(parts.length<2||!parts[0]||!parts[1])errors.push("Équipe, ligne "+(i+1)+" : indiquez au minimum Nom | Fonction.");});
+ get("serviceData").split("\\n").map(x=>x.trim()).filter(Boolean).forEach((line,i)=>{const parts=line.split("|").map(x=>x.trim());if(parts.length<4||!parts[0]||!parts[1])errors.push("Prestation, ligne "+(i+1)+" : indiquez Catégorie | Nom | Durée | Prix | Description.");});
  return errors;
 }
 function makeConfig(){
