@@ -410,7 +410,7 @@ function configureContactLink(id, value, scheme, message){
  if(clean){
   link.href=scheme==="mailto" ? "mailto:"+clean : scheme+clean+(message ? "?body="+encodeURIComponent(message) : "");
  }else{
-  link.addEventListener("click",e=>{e.preventDefault();alert("Personnalisez les coordonnées du salon dans SITE_CONFIG avant la mise en ligne.");});
+  link.hidden=true;
  }
 }
 const bookingMessage="Bonjour, je souhaite prendre rendez-vous. Pouvez-vous m'indiquer vos disponibilités ?";
