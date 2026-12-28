@@ -537,7 +537,7 @@ if(SITE_CONFIG.services&&SITE_CONFIG.services.length){
    const duration=document.createElement("small");duration.textContent=item.duration||"Durée à préciser";
    info.append(name,duration);const price=document.createElement("strong");price.textContent=item.price||"Sur devis";
    line.append(info,price);
-   if(item.description){const description=document.createElement("p");description.className="service-description";setLocalized(description,item.description);line.appendChild(description);}
+   if(item.description&&(typeof item.description!=="object"||Object.values(item.description).some(value=>String(value||"").trim()))){const description=document.createElement("p");description.className="service-description";setLocalized(description,item.description);line.appendChild(description);}
    details.appendChild(line);
   });
   catalog.appendChild(details);
@@ -796,11 +796,11 @@ function applyLanguage(){
  });
  document.getElementById("language").textContent=language.toUpperCase()+" · "+supportedLanguages.filter(x=>x!==language).map(x=>x.toUpperCase()).join(" · ");document.getElementById("language").setAttribute("aria-label",language==="en"?"Change language":language==="it"?"Cambia lingua":"Changer de langue");document.title=language==="en"?"Beauty Studio — Customisable salon website template":language==="it"?"Beauty Studio — Modello personalizzabile per saloni":"ÉLÉGANCE Beauty Studio — Modèle de site personnalisable";
   const loyaltyTitle=document.getElementById("loyaltyTitle"),loyaltyText=document.getElementById("loyaltyText");
-  if(loyaltyTitle)loyaltyTitle.textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyTitle]||SITE_CONFIG.loyaltyTitle):language==="it"?(IT_TRANSLATIONS[SITE_CONFIG.loyaltyTitle]||SITE_CONFIG.loyaltyTitle):SITE_CONFIG.loyaltyTitle;
-  if(loyaltyText)loyaltyText.textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyText]||SITE_CONFIG.loyaltyText):language==="it"?(IT_TRANSLATIONS[SITE_CONFIG.loyaltyText]||IT_TRANSLATIONS[document.querySelector("#loyaltyText")?.textContent]||SITE_CONFIG.loyaltyText):SITE_CONFIG.loyaltyText;
+  if(loyaltyTitle)loyaltyTitle.textContent=localizedValue(SITE_CONFIG.translations?.loyaltyTitle||SITE_CONFIG.loyaltyTitle,language);
+  if(loyaltyText)loyaltyText.textContent=localizedValue(SITE_CONFIG.translations?.loyaltyText||SITE_CONFIG.loyaltyText,language);
   document.querySelectorAll("[data-localized-field]").forEach(el=>{el.textContent=localizedValue(el.__localizedValue,language);});
   const localizedIds=[["giftText","giftText"],["promotionTitle","promotionTitle"],["promotionText","promotionText"],["referralText","referralText"],["diagnosticText","diagnosticText"],["cancellationText","cancellationPolicy"],["loyaltyTitle","loyaltyTitle"],["loyaltyText","loyaltyText"],["spokenLanguages","spokenLanguages"],["paymentMethods","paymentMethods"],["transportInfo","transportInfo"]];
-  localizedIds.forEach(([id,key])=>{const el=document.getElementById(id);if(el&&SITE_CONFIG[key])el.textContent=localizedValue(SITE_CONFIG[key],language);});
+  localizedIds.forEach(([id,key])=>{const value=SITE_CONFIG.translations?.[key]||SITE_CONFIG[key];const el=document.getElementById(id);if(el&&value)el.textContent=localizedValue(value,language);});
   const specialties=(SITE_CONFIG.teamMembers||[]).map(x=>localizedValue(x.specialties||x.role||"",language)).filter(Boolean).join(" · ");
   const specialtiesEl=document.getElementById("teamSpecialties");if(specialtiesEl)specialtiesEl.textContent=specialties;
   (SITE_CONFIG.openingHours||[]).forEach((value,i)=>{
