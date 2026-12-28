@@ -787,8 +787,23 @@ Object.assign(EN_TRANSLATIONS, {
   "Cookies": "Cookies"
 });
 
-function detectLanguage(){const browser=(navigator.language||"fr").slice(0,2).toLowerCase();return supportedLanguages.includes(browser)?browser:"fr";}
-let language=(typeof SITE_CONFIG!=="undefined" && ["fr","it","en"].includes(SITE_CONFIG.defaultLanguage))?SITE_CONFIG.defaultLanguage:detectLanguage();
+const LANGUAGE_PREFERENCE_KEY="elegance-beauty-language";
+function detectLanguage(){
+ const candidates=[...(navigator.languages||[]),navigator.language||""];
+ for(const candidate of candidates){
+  const code=String(candidate).slice(0,2).toLowerCase();
+  if(supportedLanguages.includes(code))return code;
+ }
+ return "";
+}
+function getInitialLanguage(){
+ try{
+  const saved=localStorage.getItem(LANGUAGE_PREFERENCE_KEY);
+  if(supportedLanguages.includes(saved))return saved;
+ }catch(error){}
+ return detectLanguage()||((typeof SITE_CONFIG!=="undefined"&&supportedLanguages.includes(SITE_CONFIG.defaultLanguage))?SITE_CONFIG.defaultLanguage:"fr");
+}
+let language=getInitialLanguage();
 function applyLanguage(){
  const hoursListLabel=document.querySelector(".hours-list");if(hoursListLabel)hoursListLabel.setAttribute("aria-label",language==="en"?"Opening hours":language==="it"?"Orari di apertura":"Horaires d’ouverture");
  document.documentElement.lang=language;
@@ -811,7 +826,12 @@ function applyLanguage(){
    const el=document.getElementById("hours"+i);if(el&&String(value||"").trim()){const source=String(value).trim();el.textContent=language==="it"?(IT_TRANSLATIONS[source]||source):language==="en"?(EN_TRANSLATIONS[source]||source):source;}
   });
 }
-function switchLanguage(){const i=supportedLanguages.indexOf(language);language=supportedLanguages[(i+1)%supportedLanguages.length];applyLanguage();}
+function switchLanguage(){
+ const i=supportedLanguages.indexOf(language);
+ language=supportedLanguages[(i+1)%supportedLanguages.length];
+ try{localStorage.setItem(LANGUAGE_PREFERENCE_KEY,language);}catch(error){}
+ applyLanguage();
+}
 applyLanguage();
 function closeMenu(){
  const nav=document.getElementById("navLinks"),btn=document.querySelector(".menu");
