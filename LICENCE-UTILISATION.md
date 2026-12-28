@@ -85,3 +85,48 @@ Queste condizioni devono essere definite nel preventivo o nelle condizioni di ve
 
 ### 11. Accettazione
 Il preventivo accettato, la fattura e la versione finale della licenza devono identificare le parti, il sito autorizzato, il prezzo, la data e le eventuali eccezioni. Non utilizzare questa bozza come contratto definitivo senza verifica legale.
+
+---
+
+# ÉLÉGANCE BEAUTY — Website Usage Licence
+## Draft commercial terms — obtain legal review before any sale
+
+**Working draft.** This document is a discussion draft, not legal advice or a finalized contract. Before use, complete the parties' details, price, governing law, payment and cancellation terms, warranties, and mandatory requirements in the relevant country.
+
+### 1. Purpose
+This licence authorizes the customer identified in the accepted quotation or invoice to use the ÉLÉGANCE BEAUTY website template to create and operate the showcase website of one business / one salon.
+
+### 2. Proposed licence scope
+Unless otherwise agreed in writing:
+- a non-exclusive licence limited to one salon and one website;
+- the right to edit text, colours, contact details, services and configuration for that website;
+- the right to host and publish the website for the customer's business;
+- no right to resell, sublicense, distribute, share or make the source template, personalization assistant or generic project files available to third parties;
+- use for another business or another website requires a separate licence.
+
+### 3. Intellectual property
+The creator retains the rights they own in the original template, its structure, generic code and original graphic elements. This licence does not transfer ownership of the template. Customer-specific materials (business name, logo, text and photos supplied by the customer) remain subject to the rights of their respective owners.
+
+### 4. Third-party resources and content
+Photos, fonts, icons, libraries, reviews, logos and other third-party resources may be subject to separate licences or permissions. This licence does not grant rights the creator does not own. Demo resources must be replaced or used only within the limits of their applicable licences.
+
+### 5. Customer responsibilities
+The customer checks the accuracy of contact details, prices, opening hours, services, offers, qualifications, testimonials and translations. The customer confirms they have the necessary permissions for submitted photos, logos, reviews and content. The customer approves the text before publication and adapts legal and privacy information to their actual practices.
+
+### 6. Customization and delivery
+The scope, schedule, number of revisions, supplied materials, tests and deliverables are those described in the accepted quotation. Requests outside that scope may require an additional quotation.
+
+### 7. Hosting, domain and external services
+Unless expressly included in the quotation, the price excludes domain registration, hosting, professional email, booking services, payment tools, third-party subscriptions and related fees. The customer retains control of accounts and payment methods for their own services.
+
+### 8. Functional limitations
+The template is a static website. By itself, it does not include a database, customer account area, online payments or automated booking calendar. An appointment enquiry sent by email is not an appointment confirmation.
+
+### 9. Support and maintenance
+Ongoing support and continuous updates are not included unless expressly stated in the quotation or a separate maintenance agreement. Response times and service limits must be agreed in writing.
+
+### 10. Payment, cancellation and applicable law
+These terms must be set out in the quotation or terms of sale and comply with mandatory rules applicable in the seller's and customer's countries, including consumer and distance-contract requirements.
+
+### 11. Acceptance
+The accepted quotation, invoice and final version of this licence should identify the parties, authorized website, price, date and any exceptions. Do not use this draft as a final contract without legal review.
