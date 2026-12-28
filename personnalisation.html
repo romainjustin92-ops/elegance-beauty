@@ -119,7 +119,7 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 <h2 style="margin-top:30px">Configuration prête</h2>
 <p class="hint">Le pack ZIP contient site-config.js, les photos sélectionnées et un guide. Remplacez le fichier site-config.js du site du salon et ajoutez le dossier photos/ à la racine.</p>
 <pre id="code"></pre>
-<div class="actions"><button class="btn" type="button" id="downloadPackage">TÉLÉCHARGER LE PACK COMPLET (.ZIP)</button><button class="btn secondary" type="button" id="downloadConfig">TÉLÉCHARGER CONFIG.JS</button><button class="btn secondary" type="button" id="copy">COPIER LE CODE</button></div>
+<div class="actions"><button class="btn" type="button" id="downloadPackage">TÉLÉCHARGER LE PACK COMPLET (.ZIP)</button><button class="btn secondary" type="button" id="downloadConfig">TÉLÉCHARGER CONFIG.JS</button><button class="btn secondary" type="button" id="downloadPhotos">TÉLÉCHARGER LES PHOTOS</button><button class="btn secondary" type="button" id="copy">COPIER LE CODE</button></div>
 <div class="notice"><strong>Installation :</strong> décompressez le pack et remplacez le fichier site-config.js du site du salon par celui du pack. Déposez également le dossier photos/ à la racine du site. Publiez ensuite ces fichiers sur l’hébergement du client. Cette page ne demande aucun mot de passe et ne publie rien automatiquement.</div>
 </div>
 </div>
@@ -194,6 +194,11 @@ function downloadText(name,content,type="text/javascript"){
  const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 document.getElementById("downloadConfig").addEventListener("click",()=>{if(ensureConfig())downloadText("site-config.js",latestCode);});
+document.getElementById("downloadPhotos").addEventListener("click",()=>{
+ if(!ensureConfig())return;
+ const entries=Object.entries(photoFiles);if(!entries.length){alert("Aucune photo sélectionnée.");return;}
+ entries.forEach(([key,file],index)=>setTimeout(()=>downloadText(key+"."+safeFileName(file),file,"application/octet-stream"),index*350));
+});
 document.getElementById("downloadPackage").addEventListener("click",async()=>{
  if(!ensureConfig())return;
  if(typeof JSZip==="undefined"){alert("Le module de création ZIP n'est pas disponible. Téléchargez CONFIG.JS et les photos séparément, ou réessayez avec une connexion Internet.");return;}
