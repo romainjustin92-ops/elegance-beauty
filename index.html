@@ -422,8 +422,11 @@ configureContactLink("bookingButton",whatsapp,"https://wa.me/","Bonjour, je souh
 configureContactLink("emailButton",SITE_CONFIG.email,"mailto");
 const setText=(id,value,fallback)=>{const el=document.getElementById(id);if(el)el.textContent=value||fallback;};
 const setOptionalText=(id,value)=>{const el=document.getElementById(id);if(!el)return;const content=String(value||"").trim();el.textContent=content;const card=el.closest("article")||el;card.hidden=!content;};
-setOptionalText("promotionTitle",SITE_CONFIG.promotionTitle);
-setOptionalText("promotionText",SITE_CONFIG.promotionText);
+const promotionTitle=String(SITE_CONFIG.promotionTitle||"").trim(),promotionText=String(SITE_CONFIG.promotionText||"").trim();
+document.getElementById("promotionTitle").textContent=promotionTitle;
+document.getElementById("promotionText").textContent=promotionText;
+const promotionCard=document.querySelector(".promo-card");
+if(promotionCard)promotionCard.hidden=!(promotionTitle||promotionText);
 setOptionalText("referralText",SITE_CONFIG.referralText);
 setOptionalText("diagnosticText",SITE_CONFIG.diagnosticText);
 const diagnosticWrap=document.querySelector(".diagnostic-wrap");
@@ -582,13 +585,7 @@ function applyLanguage(){
   const loyaltyTitle=document.getElementById("loyaltyTitle"),loyaltyText=document.getElementById("loyaltyText");
   if(loyaltyTitle)loyaltyTitle.textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyTitle]||SITE_CONFIG.loyaltyTitle):language==="it"?(IT_TRANSLATIONS[SITE_CONFIG.loyaltyTitle]||SITE_CONFIG.loyaltyTitle):SITE_CONFIG.loyaltyTitle;
   if(loyaltyText)loyaltyText.textContent=language==="en"?(EN_TRANSLATIONS[SITE_CONFIG.loyaltyText]||SITE_CONFIG.loyaltyText):language==="it"?(IT_TRANSLATIONS[SITE_CONFIG.loyaltyText]||IT_TRANSLATIONS[document.querySelector("#loyaltyText")?.textContent]||SITE_CONFIG.loyaltyText):SITE_CONFIG.loyaltyText;
-  const dynamicTexts=[
-   ["promotionTitle",SITE_CONFIG.promotionTitle,"Une attention spéciale vous attend."],
-   ["promotionText",SITE_CONFIG.promotionText,"Ajoutez une offre saisonnière, une nouveauté ou un avantage ponctuel avec ses dates et conditions."],
-   ["referralText",SITE_CONFIG.referralText,"Personnalisez ici votre programme de parrainage, ses avantages et ses conditions. Supprimez cette offre si le salon n'en propose pas."],
-   ["diagnosticText",SITE_CONFIG.diagnosticText,"Précisez ici les consultations proposées, leur durée et si elles sont offertes."],
-   ["reviewCount",SITE_CONFIG.reviewCount,"Vos avis comptent"],
-  ];
+  const dynamicTexts=[["reviewCount",SITE_CONFIG.reviewCount,"Vos avis comptent"]];
   dynamicTexts.forEach(([id,configured,fallback])=>{
    const el=document.getElementById(id);if(!el)return;
    const source=configured||fallback;
