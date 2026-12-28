@@ -475,7 +475,7 @@ setOptionalText("paymentMethods",SITE_CONFIG.paymentMethods);
 setOptionalText("transportInfo",SITE_CONFIG.transportInfo);
 const comfortSection=document.getElementById("salon-details");
 if(comfortSection)comfortSection.hidden=!comfortSection.querySelector(".details-grid article:not([hidden])");
-const specialties=(SITE_CONFIG.teamMembers||[]).map(x=>x.specialties||x.role||"").filter(Boolean).join(" · ");
+const specialties=(SITE_CONFIG.teamMembers||[]).map(x=>localizedValue(x.specialties||x.role||"")).filter(Boolean).join(" · ");
 setOptionalText("teamSpecialties",specialties);
 const teamMeta=document.querySelector(".team-meta");if(teamMeta)teamMeta.hidden=!teamMeta.querySelector("span:not([hidden])");
 setText("cancellationText",SITE_CONFIG.cancellationPolicy,"Contactez le salon dès que possible. Ajoutez ici votre politique d'annulation et les délais applicables.");
@@ -511,7 +511,7 @@ if(SITE_CONFIG.teamMembers&&SITE_CONFIG.teamMembers.length){
  SITE_CONFIG.teamMembers.forEach((member,index)=>{
   const card=document.createElement("article");card.className="team-card";
   const photo=safePhotoUrl(member.photo||(SITE_CONFIG.images||{})["team"+(index+1)]);
-  if(photo){const img=document.createElement("img");img.src=photo;img.alt=member.name?("Portrait de "+member.name):"Membre de l'équipe";img.loading="lazy";img.decoding="async";card.appendChild(img);}
+  if(photo){const img=document.createElement("img");img.src=photo;img.alt=member.name?("Portrait de "+localizedValue(member.name)):"Membre de l'équipe";img.loading="lazy";img.decoding="async";card.appendChild(img);}
   else{const placeholder=document.createElement("div");placeholder.className="team-placeholder";placeholder.textContent="✧";card.appendChild(placeholder);}
   const body=document.createElement("div");
   const role=document.createElement("span");setLocalized(role,member.role||"ÉQUIPE");
@@ -522,7 +522,7 @@ if(SITE_CONFIG.teamMembers&&SITE_CONFIG.teamMembers.length){
 }
 if(SITE_CONFIG.services&&SITE_CONFIG.services.length){
  const groups=Object.create(null);
- SITE_CONFIG.services.forEach(item=>{const category=item.category||"Prestations";(groups[category]||(groups[category]=[])).push(item);});
+ SITE_CONFIG.services.forEach(item=>{const category=localizedValue(item.category||"Prestations");(groups[category]||(groups[category]=[])).push(item);});
  const catalog=document.querySelector(".catalog-grid");catalog.replaceChildren();
  Object.entries(groups).forEach(([category,items],i)=>{
   const details=document.createElement("details");details.className="catalog-card";
@@ -801,6 +801,8 @@ function applyLanguage(){
   document.querySelectorAll("[data-localized-field]").forEach(el=>{el.textContent=localizedValue(el.__localizedValue,language);});
   const localizedIds=[["giftText","giftText"],["promotionTitle","promotionTitle"],["promotionText","promotionText"],["referralText","referralText"],["diagnosticText","diagnosticText"],["cancellationText","cancellationPolicy"],["loyaltyTitle","loyaltyTitle"],["loyaltyText","loyaltyText"],["spokenLanguages","spokenLanguages"],["paymentMethods","paymentMethods"],["transportInfo","transportInfo"]];
   localizedIds.forEach(([id,key])=>{const el=document.getElementById(id);if(el&&SITE_CONFIG[key])el.textContent=localizedValue(SITE_CONFIG[key],language);});
+  const specialties=(SITE_CONFIG.teamMembers||[]).map(x=>localizedValue(x.specialties||x.role||"",language)).filter(Boolean).join(" · ");
+  const specialtiesEl=document.getElementById("teamSpecialties");if(specialtiesEl)specialtiesEl.textContent=specialties;
   (SITE_CONFIG.openingHours||[]).forEach((value,i)=>{
    const el=document.getElementById("hours"+i);if(el&&String(value||"").trim()){const source=String(value).trim();el.textContent=language==="it"?(IT_TRANSLATIONS[source]||source):language==="en"?(EN_TRANSLATIONS[source]||source):source;}
   });
