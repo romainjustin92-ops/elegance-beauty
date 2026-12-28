@@ -56,13 +56,13 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 </div>
 
 <div class="panel hours-editor"><h2>Horaires d'ouverture</h2><p class="hint">Indiquez les horaires exacts du salon. Exemple : 09:00 – 18:00 ou Fermé.</p><div class="grid">
-<div class="field"><label for="hours0">LUNDI</label><input id="hours0" value="À préciser" placeholder="09:00 – 18:00"></div>
-<div class="field"><label for="hours1">MARDI</label><input id="hours1" value="À préciser" placeholder="09:00 – 18:00"></div>
-<div class="field"><label for="hours2">MERCREDI</label><input id="hours2" value="À préciser" placeholder="09:00 – 18:00"></div>
-<div class="field"><label for="hours3">JEUDI</label><input id="hours3" value="À préciser" placeholder="09:00 – 18:00"></div>
-<div class="field"><label for="hours4">VENDREDI</label><input id="hours4" value="À préciser" placeholder="09:00 – 18:00"></div>
-<div class="field"><label for="hours5">SAMEDI</label><input id="hours5" value="À préciser" placeholder="09:00 – 18:00"></div>
-<div class="field"><label for="hours6">DIMANCHE</label><input id="hours6" value="À préciser" placeholder="09:00 – 18:00"></div>
+<div class="field"><label for="hours0">LUNDI</label><input id="hours0" placeholder="09:00 – 18:00"></div>
+<div class="field"><label for="hours1">MARDI</label><input id="hours1" placeholder="09:00 – 18:00"></div>
+<div class="field"><label for="hours2">MERCREDI</label><input id="hours2" placeholder="09:00 – 18:00"></div>
+<div class="field"><label for="hours3">JEUDI</label><input id="hours3" placeholder="09:00 – 18:00"></div>
+<div class="field"><label for="hours4">VENDREDI</label><input id="hours4" placeholder="09:00 – 18:00"></div>
+<div class="field"><label for="hours5">SAMEDI</label><input id="hours5" placeholder="09:00 – 18:00"></div>
+<div class="field"><label for="hours6">DIMANCHE</label><input id="hours6" placeholder="09:00 – 18:00"></div>
 </div></div>
 
 <div class="panel content-editor"><h2>Contenu avancé du salon</h2><p class="hint">Ces informations apparaîtront dans les sections offres, équipe, avis et informations pratiques. N'indiquez que des données réelles.</p>
@@ -138,7 +138,7 @@ document.getElementById("generate").addEventListener("click",()=>{
   phoneNumber:get("phoneNumber").replace(/[+\\s().-]/g,""),
   whatsappNumber:get("whatsappNumber").replace(/[+\\s().-]/g,""),
   email:get("email"),
-  address:get("address")||"Adresse du salon à personnaliser",
+  address:get("address"),
   bookingUrl:get("bookingUrl"),
   instagramUrl:get("instagramUrl"),
   facebookUrl:get("facebookUrl"),
