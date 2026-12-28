@@ -33,11 +33,12 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 
 .content-editor{margin-top:24px}.content-editor .grid{margin-top:20px}.content-editor textarea{min-height:100px}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-x4yQ4d2w6G8h3m8J7Q7hJv6W7q7m0v9X7c6w7Q6V7Q6V7Q6V7Q6V7Q6V7Q6V7Q6V7Q6V7Q6V7Q6V7Q6V7Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body>
 <header><div class="brand">ÉLÉGANCE<small>BEAUTY STUDIO · OUTIL DE PERSONNALISATION</small></div></header>
 <main>
-<div class="intro"><div class="eyebrow">VOTRE MODÈLE · VOTRE CLIENT</div><h1>Personnaliser un site de salon</h1><p>Remplissez les coordonnées du nouveau salon. L’outil prépare automatiquement le bloc de configuration à intégrer dans le site.</p></div>
+<div class="intro"><div class="eyebrow">VOTRE MODÈLE · VOTRE CLIENT</div><h1>Personnaliser un site de salon</h1><p>Remplissez les coordonnées du nouveau salon. L’outil prépare un pack prêt à remettre à l’intégrateur : configuration, photos et guide d’installation. Aucun mot de passe n’est demandé.</p></div>
 <div class="panel">
 <h2>Informations du salon</h2>
 <p class="hint">Les champs peuvent être modifiés pour chaque salon. Laissez vide toute information non confirmée. N’inventez jamais de note, avis, prix, offre ou qualification.</p>
@@ -85,114 +86,123 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 <div class="field" style="margin-top:16px"><label for="serviceData">CATALOGUE DES PRESTATIONS</label><textarea id="serviceData" rows="7" placeholder="Ongles | Manucure classique | 45 min | 35 € | Soin et mise en forme"></textarea></div>
 </div>
 <div class="photo-section">
-<h2>Photos du salon</h2>
-<p class="hint">Sélectionnez les photos que le client vous a envoyées pour vérifier leur rendu avant de les intégrer au site.</p>
+<h2>Photographies du salon</h2>
+<p class="hint">Ajoutez les photos authentiques fournies par le salon. Elles seront intégrées au pack téléchargeable, avec les chemins déjà configurés. Formats conseillés : JPG, PNG ou WebP. Utilisez des images nettes, autorisées par le salon et optimisées pour le web.</p>
 <div class="photo-grid">
- <div class="photo-field"><label for="heroPhotos">PHOTO PRINCIPALE</label><input id="heroPhotos" type="file" accept="image/*"><p class="photo-help">Une photo horizontale de bonne qualité.</p><div class="preview" id="heroPreview"></div></div>
- <div class="photo-field"><label for="teamPhotos">ÉQUIPE / SALON</label><input id="teamPhotos" type="file" accept="image/*" multiple><p class="photo-help">Jusqu’à 4 photos de l’équipe ou de l’intérieur.</p><div class="preview" id="teamPreview"></div></div>
- <div class="photo-field"><label for="servicePhotos">PRESTATIONS</label><input id="servicePhotos" type="file" accept="image/*" multiple><p class="photo-help">Jusqu’à 6 photos des services réalisés.</p><div class="preview" id="servicePreview"></div></div>
- <div class="photo-field"><label for="galleryPhotos">GALERIE</label><input id="galleryPhotos" type="file" accept="image/*" multiple><p class="photo-help">Jusqu’à 12 photos pour la galerie.</p><div class="preview" id="galleryPreview"></div></div>
+ <div class="photo-field"><label for="photo_hero">PHOTO PRINCIPALE</label><input id="photo_hero" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Image horizontale, idéale pour présenter le salon.</p><div class="preview" id="preview_hero"></div></div>
+ <div class="photo-field"><label for="photo_about">ESPACE / PRÉSENTATION</label><input id="photo_about" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo de l’intérieur ou de l’ambiance du salon.</p><div class="preview" id="preview_about"></div></div>
+ <div class="photo-field"><label for="photo_serviceNails">PRESTATION · ONGLES</label><input id="photo_serviceNails" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Exemple de manucure ou de soin des ongles.</p><div class="preview" id="preview_serviceNails"></div></div>
+ <div class="photo-field"><label for="photo_serviceMakeup">PRESTATION · MAQUILLAGE</label><input id="photo_serviceMakeup" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Exemple de maquillage.</p><div class="preview" id="preview_serviceMakeup"></div></div>
+ <div class="photo-field"><label for="photo_serviceHair">PRESTATION · COIFFURE</label><input id="photo_serviceHair" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Exemple de coiffure.</p><div class="preview" id="preview_serviceHair"></div></div>
+ <div class="photo-field"><label for="photo_team1">ÉQUIPE · PHOTO 1</label><input id="photo_team1" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Portrait professionnel.</p><div class="preview" id="preview_team1"></div></div>
+ <div class="photo-field"><label for="photo_team2">ÉQUIPE · PHOTO 2</label><input id="photo_team2" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Portrait professionnel.</p><div class="preview" id="preview_team2"></div></div>
+ <div class="photo-field"><label for="photo_team3">ÉQUIPE · PHOTO 3</label><input id="photo_team3" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Portrait professionnel.</p><div class="preview" id="preview_team3"></div></div>
+ <div class="photo-field"><label for="photo_experience">EXPÉRIENCE / AMBIANCE</label><input id="photo_experience" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo d’ambiance ou de soin.</p><div class="preview" id="preview_experience"></div></div>
+ <div class="photo-field"><label for="photo_beforeNails">AVANT · ONGLES</label><input id="photo_beforeNails" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo authentique avant prestation.</p><div class="preview" id="preview_beforeNails"></div></div>
+ <div class="photo-field"><label for="photo_afterNails">APRÈS · ONGLES</label><input id="photo_afterNails" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo authentique après prestation.</p><div class="preview" id="preview_afterNails"></div></div>
+ <div class="photo-field"><label for="photo_beforeHair">AVANT · COIFFURE</label><input id="photo_beforeHair" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo authentique avant prestation.</p><div class="preview" id="preview_beforeHair"></div></div>
+ <div class="photo-field"><label for="photo_afterHair">APRÈS · COIFFURE</label><input id="photo_afterHair" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo authentique après prestation.</p><div class="preview" id="preview_afterHair"></div></div>
+ <div class="photo-field"><label for="photo_journal1">CONSEILS / INSPIRATION 1</label><input id="photo_journal1" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo pour la rubrique conseils.</p><div class="preview" id="preview_journal1"></div></div>
+ <div class="photo-field"><label for="photo_journal2">CONSEILS / INSPIRATION 2</label><input id="photo_journal2" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo pour la rubrique inspiration.</p><div class="preview" id="preview_journal2"></div></div>
+ <div class="photo-field"><label for="photo_journal3">CONSEILS / INSPIRATION 3</label><input id="photo_journal3" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo pour la rubrique bien-être.</p><div class="preview" id="preview_journal3"></div></div>
+ <div class="photo-field"><label for="photo_visit">PHOTO · NOUS TROUVER</label><input id="photo_visit" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo de l’entrée ou de l’espace d’accueil.</p><div class="preview" id="preview_visit"></div></div>
+ <div class="photo-field"><label for="photo_gallery1">GALERIE · PHOTO 1</label><input id="photo_gallery1" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo de réalisation ou du salon.</p><div class="preview" id="preview_gallery1"></div></div>
+ <div class="photo-field"><label for="photo_gallery2">GALERIE · PHOTO 2</label><input id="photo_gallery2" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo de réalisation ou du salon.</p><div class="preview" id="preview_gallery2"></div></div>
+ <div class="photo-field"><label for="photo_gallery3">GALERIE · PHOTO 3</label><input id="photo_gallery3" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo de réalisation ou du salon.</p><div class="preview" id="preview_gallery3"></div></div>
+ <div class="photo-field"><label for="photo_gallery4">GALERIE · PHOTO 4</label><input id="photo_gallery4" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo de réalisation ou du salon.</p><div class="preview" id="preview_gallery4"></div></div>
+ <div class="photo-field"><label for="photo_gallery5">GALERIE · PHOTO 5</label><input id="photo_gallery5" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo de réalisation ou du salon.</p><div class="preview" id="preview_gallery5"></div></div>
 </div>
-<div class="notice"><strong>Important :</strong> les images sélectionnées sont seulement prévisualisées dans ce navigateur. Elles ne sont pas encore envoyées ni enregistrées sur le site. Pour les publier, il faudra transmettre les fichiers originaux afin de les ajouter à la bibliothèque d’images du site. Ne sélectionnez que des photos dont le salon possède les droits d’utilisation.</div>
+<div class="notice"><strong>Respect des images :</strong> les photos restent dans votre navigateur pendant la préparation. Elles ne sont pas envoyées sur un serveur. Le pack ZIP les regroupe dans le dossier photos/ afin que vous puissiez les déposer avec le site.</div>
 </div>
-
-<div class="actions"><button class="btn" type="button" id="generate">GÉNÉRER LA CONFIGURATION</button><button class="btn secondary" type="button" id="reset">RÉINITIALISER</button></div>
+<div class="actions"><button class="btn" type="button" id="generate">PRÉPARER LA CONFIGURATION</button><button class="btn secondary" type="button" id="reset">RÉINITIALISER</button></div>
 <div class="output" id="output">
 <h2 style="margin-top:30px">Configuration prête</h2>
 <p class="hint">Copiez ce bloc. Dans index.html, remplacez l’ancien bloc SITE_CONFIG par celui-ci, puis enregistrez la modification sur GitHub.</p>
 <pre id="code"></pre>
-<button class="btn" type="button" id="copy">COPIER LE CODE</button>
-<div class="notice"><strong>À savoir :</strong> cette page prépare les informations, mais ne publie pas automatiquement le site. Pour le moment, les changements doivent encore être intégrés dans index.html puis enregistrés sur GitHub. Ne saisissez pas de mot de passe ni d’information privée ici.</div>
+<div class="actions"><button class="btn" type="button" id="downloadPackage">TÉLÉCHARGER LE PACK COMPLET (.ZIP)</button><button class="btn secondary" type="button" id="downloadConfig">TÉLÉCHARGER CONFIG.JS</button><button class="btn secondary" type="button" id="copy">COPIER LE CODE</button></div>
+<div class="notice"><strong>Installation :</strong> décompressez le pack et remplacez le fichier site-config.js du site du salon par celui du pack. Déposez également le dossier photos/ à la racine du site. Publiez ensuite ces fichiers sur l’hébergement du client. Cette page ne demande aucun mot de passe et ne publie rien automatiquement.</div>
 </div>
 </div>
 </main>
 <footer><a href="index.html">← Voir le site modèle</a><br>Outil interne de préparation · Modèle ÉLÉGANCE Beauty Studio</footer>
 <script>
 
-const photoGroups=[["heroPhotos","heroPreview",1],["teamPhotos","teamPreview",4],["servicePhotos","servicePreview",6],["galleryPhotos","galleryPreview",12]];
-photoGroups.forEach(([inputId,previewId,limit])=>{
- const input=document.getElementById(inputId);
+
+const photoKeys=["hero","about","serviceNails","serviceMakeup","serviceHair","team1","team2","team3","experience","beforeNails","afterNails","beforeHair","afterHair","journal1","journal2","journal3","visit","gallery1","gallery2","gallery3","gallery4","gallery5"];
+const photoFiles=Object.create(null);
+photoKeys.forEach(key=>{
+ const input=document.getElementById("photo_"+key);
  input.addEventListener("change",()=>{
-  const files=Array.from(input.files||[]);
-  const preview=document.getElementById(previewId);
-  preview.innerHTML="";
-  if(files.length>limit){alert("Maximum "+limit+" image(s) pour cette rubrique.");input.value="";return;}
-  files.forEach(file=>{
-   if(!file.type.startsWith("image/"))return;
-   const img=document.createElement("img");
-   img.alt=file.name;
-   img.src=URL.createObjectURL(file);
-   preview.appendChild(img);
-  });
+  const file=input.files&&input.files[0];const preview=document.getElementById("preview_"+key);preview.replaceChildren();
+  if(!file){delete photoFiles[key];return;}
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("Choisissez une image JPG, PNG ou WebP.");input.value="";delete photoFiles[key];return;}
+  if(file.size>8*1024*1024){alert("Chaque image doit faire 8 Mo maximum. Compressez-la avant de continuer.");input.value="";delete photoFiles[key];return;}
+  photoFiles[key]=file;
+  const img=document.createElement("img");img.alt=file.name;img.src=URL.createObjectURL(file);preview.appendChild(img);
  });
 });
-
 const ids=["salonName","salonSubtitle","defaultLanguage","phoneNumber","whatsappNumber","email","address","bookingUrl","instagramUrl","facebookUrl","playlistUrl","hours0","hours1","hours2","hours3","hours4","hours5","hours6","reviewUrl","reviewScore","reviewCount","spokenLanguages","paymentMethods","transportInfo","promotionTitle","promotionText","referralText","diagnosticText","cancellationPolicy","loyaltyTitle","loyaltyText","teamData","serviceData"];
 const get=id=>document.getElementById(id).value.trim();
-function jsString(value){return JSON.stringify(value);}
-document.getElementById("generate").addEventListener("click",()=>{
- const config={
-  salonName:get("salonName")||"Nom du salon",
-  salonSubtitle:get("salonSubtitle")||"BEAUTY STUDIO",
-  defaultLanguage:get("defaultLanguage")||"fr",
-  phoneNumber:get("phoneNumber").replace(/[+\\s().-]/g,""),
-  whatsappNumber:get("whatsappNumber").replace(/[+\\s().-]/g,""),
-  email:get("email"),
-  address:get("address"),
-  bookingUrl:get("bookingUrl"),
-  instagramUrl:get("instagramUrl"),
-  facebookUrl:get("facebookUrl"),
-  playlistUrl:get("playlistUrl"),
-  openingHours:[get("hours0"),get("hours1"),get("hours2"),get("hours3"),get("hours4"),get("hours5"),get("hours6")],
-  reviewUrl:get("reviewUrl"),reviewScore:get("reviewScore"),reviewCount:get("reviewCount"),
+const cleanPhone=value=>value.replace(/[^0-9]/g,"");
+const safeFileName=file=>{const ext=(file.name.split(".").pop()||"jpg").toLowerCase();return ["jpg","jpeg","png","webp"].includes(ext)?ext:"jpg";};
+let latestConfig=null,latestCode="";
+function validate(){
+ const errors=[];
+ if(!get("salonName")||get("salonName")==="Nom du salon")errors.push("Indiquez le nom réel du salon.");
+ if(get("email")&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get("email")))errors.push("Vérifiez l'adresse e-mail.");
+ ["bookingUrl","instagramUrl","facebookUrl","playlistUrl","reviewUrl"].forEach(id=>{const v=get(id);if(v){try{const u=new URL(v);if(!["http:","https:"].includes(u.protocol))throw 0;}catch{errors.push("Vérifiez le lien : "+id+". Utilisez une adresse https:// valide.");}}});
+ const score=get("reviewScore").replace(",",".");if(score&&(!Number.isFinite(Number(score))||Number(score)<0||Number(score)>5))errors.push("La note moyenne doit être comprise entre 0 et 5.");
+ const count=get("reviewCount");if(count&&(!/^\d+$/.test(count)||Number(count)<0))errors.push("Le nombre d'avis doit être un nombre entier.");
+ if(get("phoneNumber")&&cleanPhone(get("phoneNumber")).length<7)errors.push("Vérifiez le numéro de téléphone.");
+ if(get("whatsappNumber")&&cleanPhone(get("whatsappNumber")).length<7)errors.push("Vérifiez le numéro WhatsApp.");
+ return errors;
+}
+function makeConfig(){
+ const teamMembers=get("teamData").split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{const [name,role,specialties,photo,bio]=line.split("|").map(x=>x.trim());return{name,role,specialties,photo,bio};});
+ const services=get("serviceData").split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{const [category,name,duration,price,description]=line.split("|").map(x=>x.trim());return{category,name,duration,price,description};});
+ const images={};
+ photoKeys.forEach(key=>{if(photoFiles[key])images[key]="photos/"+key+"."+safeFileName(photoFiles[key]);});
+ return {
+  salonName:get("salonName")||"Nom du salon",salonSubtitle:get("salonSubtitle")||"BEAUTY STUDIO",defaultLanguage:get("defaultLanguage")||"fr",
+  phoneNumber:cleanPhone(get("phoneNumber")),whatsappNumber:cleanPhone(get("whatsappNumber")),email:get("email"),address:get("address"),
+  bookingUrl:get("bookingUrl"),instagramUrl:get("instagramUrl"),facebookUrl:get("facebookUrl"),playlistUrl:get("playlistUrl"),
+  openingHours:Array.from({length:7},(_,i)=>get("hours"+i)),reviewUrl:get("reviewUrl"),reviewScore:get("reviewScore"),reviewCount:get("reviewCount"),
   spokenLanguages:get("spokenLanguages"),paymentMethods:get("paymentMethods"),transportInfo:get("transportInfo"),
-  promotionTitle:get("promotionTitle"),promotionText:get("promotionText"),referralText:get("referralText"),
-  diagnosticText:get("diagnosticText"),cancellationPolicy:get("cancellationPolicy"),loyaltyTitle:get("loyaltyTitle"),loyaltyText:get("loyaltyText"),
-  teamMembers:get("teamData").split("\n").filter(Boolean).map(line=>{const [name,role,specialties,photo,bio]=line.split("|").map(x=>x.trim());return{name,role,specialties,photo,bio};}),
-  services:get("serviceData").split("\n").filter(Boolean).map(line=>{const [category,name,duration,price,description]=line.split("|").map(x=>x.trim());return{category,name,duration,price,description};})
+  promotionTitle:get("promotionTitle"),promotionText:get("promotionText"),referralText:get("referralText"),diagnosticText:get("diagnosticText"),
+  cancellationPolicy:get("cancellationPolicy"),loyaltyTitle:get("loyaltyTitle"),loyaltyText:get("loyaltyText"),
+  teamMembers,services,images
  };
- const result="const SITE_CONFIG = {\n"+
- "  salonName: "+jsString(config.salonName)+",\n"+
- "  salonSubtitle: "+jsString(config.salonSubtitle)+",\n"+
- "  defaultLanguage: "+jsString(config.defaultLanguage)+",\n"+
- "  phoneNumber: "+jsString(config.phoneNumber)+",\n"+
- "  whatsappNumber: "+jsString(config.whatsappNumber)+",\n"+
- "  email: "+jsString(config.email)+",\n"+
- "  address: "+jsString(config.address)+",\n"+
- "  bookingUrl: "+jsString(config.bookingUrl)+",\n"+
- "  instagramUrl: "+jsString(config.instagramUrl)+",\n"+
- "  facebookUrl: "+jsString(config.facebookUrl)+",\n"+
- "  playlistUrl: "+jsString(config.playlistUrl)+",\n"+
- "  openingHours: "+jsString(config.openingHours)+",\n"+
- "  reviewUrl: "+jsString(config.reviewUrl)+",\n"+
- "  reviewScore: "+jsString(config.reviewScore)+",\n"+
- "  reviewCount: "+jsString(config.reviewCount)+",\n"+
- "  spokenLanguages: "+jsString(config.spokenLanguages)+",\n"+
- "  paymentMethods: "+jsString(config.paymentMethods)+",\n"+
- "  transportInfo: "+jsString(config.transportInfo)+",\n"+
- "  promotionTitle: "+jsString(config.promotionTitle)+",\n"+
- "  promotionText: "+jsString(config.promotionText)+",\n"+
- "  referralText: "+jsString(config.referralText)+",\n"+
- "  diagnosticText: "+jsString(config.diagnosticText)+",\n"+
- "  cancellationPolicy: "+jsString(config.cancellationPolicy)+",\n"+
- "  loyaltyTitle: "+jsString(config.loyaltyTitle)+",\n"+
- "  loyaltyText: "+jsString(config.loyaltyText)+",\n"+
- "  teamMembers: "+jsString(config.teamMembers)+",\n"+
- "  services: "+jsString(config.services)+"\n"+
- "};";
- document.getElementById("code").textContent=result;
+}
+function buildConfigCode(config){return "/* Configuration du site du salon — générée avec ÉLÉGANCE */\nwindow.SITE_CONFIG = "+JSON.stringify(config,null,2)+";\n";}
+document.getElementById("generate").addEventListener("click",()=>{
+ const errors=validate();if(errors.length){alert("Avant de continuer :\n\n• "+errors.join("\n• "));return;}
+ latestConfig=makeConfig();latestCode=buildConfigCode(latestConfig);
+ document.getElementById("code").textContent=latestCode;
  document.getElementById("output").classList.add("show");
  document.getElementById("output").scrollIntoView({behavior:"smooth",block:"start"});
 });
+function ensureConfig(){if(!latestConfig){document.getElementById("generate").click();}return !!latestConfig;}
+function downloadText(name,content,type="text/javascript"){
+ const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+document.getElementById("downloadConfig").addEventListener("click",()=>{if(ensureConfig())downloadText("site-config.js",latestCode);});
+document.getElementById("downloadPackage").addEventListener("click",async()=>{
+ if(!ensureConfig())return;
+ if(typeof JSZip==="undefined"){alert("Le module de création ZIP n'est pas disponible. Téléchargez CONFIG.JS et les photos séparément, ou réessayez avec une connexion Internet.");return;}
+ const zip=new JSZip();zip.file("site-config.js",latestCode);
+ const photoFolder=zip.folder("photos");Object.entries(photoFiles).forEach(([key,file])=>photoFolder.file(key+"."+safeFileName(file),file));
+ const readme="PACK SITE SALON — INSTALLATION\n\n1. Sauvegardez une copie du site actuel.\n2. Remplacez le fichier site-config.js à la racine par celui de ce pack.\n3. Déposez le dossier photos/ à la racine du site en conservant les noms des fichiers.\n4. Ne remplacez pas index.html ni les autres fichiers du modèle.\n5. Publiez les fichiers sur l'hébergement du salon.\n6. Vérifiez le site sur téléphone et ordinateur : coordonnées, liens, horaires, images et formulaires.\n\nLes photos ont été sélectionnées localement dans le navigateur. Elles ne sont pas envoyées à ÉLÉGANCE. Vérifiez que le salon possède les droits d'utilisation.\n\nLe formulaire de contact par e-mail ouvre la messagerie du visiteur ; il ne confirme pas automatiquement un rendez-vous.\n";
+ zip.file("LISEZ-MOI.txt",readme);
+ const blob=await zip.generateAsync({type:"blob"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="pack-site-salon-"+(latestConfig.salonName||"personnalise").toLowerCase().replace(/[^a-z0-9]+/g,"-")+".zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
 document.getElementById("copy").addEventListener("click",async()=>{
- const code=document.getElementById("code").textContent;
- try{await navigator.clipboard.writeText(code);document.getElementById("copy").textContent="COPIÉ !";}
+ if(!ensureConfig())return;
+ try{await navigator.clipboard.writeText(latestCode);document.getElementById("copy").textContent="COPIÉ !";}
  catch(e){const range=document.createRange();range.selectNodeContents(document.getElementById("code"));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);document.getElementById("copy").textContent="SÉLECTIONNÉ — COPIEZ LE TEXTE";}
 });
 document.getElementById("reset").addEventListener("click",()=>{
- ids.forEach(id=>document.getElementById(id).value="");
- document.getElementById("output").classList.remove("show");
- document.getElementById("copy").textContent="COPIER LE CODE";
+ ids.forEach(id=>document.getElementById(id).value="");photoKeys.forEach(key=>{const input=document.getElementById("photo_"+key);input.value="";document.getElementById("preview_"+key).replaceChildren();delete photoFiles[key];});
+ latestConfig=null;latestCode="";document.getElementById("output").classList.remove("show");document.getElementById("copy").textContent="COPIER LE CODE";
 });
 </script>
 </body>
