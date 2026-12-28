@@ -270,6 +270,55 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:520px){.gallery{grid-template-rows:195px 145px 145px;gap:8px}}
 
 
+/* HERO IMAGE — stable sizing across FR / IT / EN */
+.hero{
+  grid-template-rows:minmax(730px,auto);
+  align-items:stretch;
+}
+.hero-content{min-width:0}
+.hero-image{
+  align-self:stretch;
+  width:100%;
+  height:100%;
+  min-height:730px;
+  overflow:hidden;
+}
+.hero-image img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 42%;
+}
+@media(max-width:900px){
+  .hero{grid-template-rows:minmax(610px,auto)}
+  .hero-image{min-height:610px}
+}
+@media(max-width:720px){
+  .hero{grid-template-rows:auto auto;min-height:0}
+  .hero-image{
+    position:relative;
+    min-height:0;
+    height:auto;
+    aspect-ratio:4 / 3;
+    width:100%;
+  }
+  .hero-image img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 42%;
+  }
+}
+@media(max-width:520px){
+  .hero-image{aspect-ratio:4 / 3;min-height:0}
+  .hero-image img{object-fit:cover;object-position:center 42%}
+}
+
 /* Accessible opening-hours accordion: comfortable tap targets on touch screens */
 .hours-list .hours-day>summary{min-height:50px;padding:14px 8px;touch-action:manipulation;user-select:none}
 .hours-list .hours-day>summary b{flex:1}
