@@ -37,7 +37,7 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body>
-<header><div class="brand">ÉLÉGANCE<small>BEAUTY STUDIO · OUTIL DE PERSONNALISATION</small></div></header>
+<header><div class="brand">ÉLÉGANCE<small>BEAUTY STUDIO · <span data-ui="tagline">OUTIL DE PERSONNALISATION</span></small></div><div style="margin-top:12px"><label for="uiLanguage" style="color:#fff;margin-right:8px">LANGUE / LANGUAGE</label><select id="uiLanguage" aria-label="Langue de l’outil" style="padding:8px;border:1px solid #d4b99e;background:#fff;color:#30251f"><option value="fr">Français</option><option value="it">Italiano</option><option value="en">English</option></select></div></header>
 <main>
 <div class="intro"><div class="eyebrow">VOTRE MODÈLE · VOTRE CLIENT</div><h1>Personnaliser un site de salon</h1><p>Remplissez les coordonnées du nouveau salon. L’outil prépare un pack prêt à remettre à l’intégrateur : configuration, photos et guide d’installation. Aucun mot de passe n’est demandé.</p></div>
 <div class="panel">
@@ -240,6 +240,42 @@ document.getElementById("reset").addEventListener("click",()=>{
  ids.forEach(id=>document.getElementById(id).value="");try{localStorage.removeItem(draftKey);}catch(e){}photoKeys.forEach(key=>{const input=document.getElementById("photo_"+key);input.value="";document.getElementById("preview_"+key).replaceChildren();delete photoFiles[key];});
  latestConfig=null;latestCode="";document.getElementById("output").classList.remove("show");document.getElementById("copy").textContent="COPIER LE CODE";
 });
+</script>
+
+<script>
+(function(){
+const translations={
+it:{
+"OUTIL DE PERSONNALISATION":"STRUMENTO DI PERSONALIZZAZIONE","VOTRE MODÈLE · VOTRE CLIENT":"IL TUO MODELLO · IL TUO CLIENTE","Personnaliser un site de salon":"Personalizza il sito di un salone","Remplissez les coordonnées du nouveau salon. L’outil prépare un pack prêt à remettre à l’intégrateur : configuration, photos et guide d’installation. Aucun mot de passe n’est demandé.":"Inserisci i dati del nuovo salone. Lo strumento prepara un pacchetto da consegnare all’integratore: configurazione, foto e guida all’installazione. Non viene richiesta alcuna password.","Informations du salon":"Informazioni del salone","Les champs peuvent être modifiés pour chaque salon. Laissez vide toute information non confirmée. N’inventez jamais de note, avis, prix, offre ou qualification.":"I campi possono essere modificati per ogni salone. Lascia vuote le informazioni non confermate. Non inventare valutazioni, recensioni, prezzi, offerte o qualifiche.","NOM DU SALON":"NOME DEL SALONE","SOUS-TITRE / ACTIVITÉ":"SOTTOTITOLO / ATTIVITÀ","LANGUE PAR DÉFAUT DU SITE":"LINGUA PREDEFINITA DEL SITO","TÉLÉPHONE":"TELEFONO","WHATSAPP":"WHATSAPP","ADRESSE E-MAIL":"INDIRIZZO E-MAIL","ADRESSE DU SALON":"INDIRIZZO DEL SALONE","LIEN DE RÉSERVATION EN LIGNE":"LINK PER PRENOTAZIONI ONLINE","INSTAGRAM":"INSTAGRAM","FACEBOOK":"FACEBOOK","PLAYLIST / MUSIQUE DU SALON":"PLAYLIST / MUSICA DEL SALONE","Horaires d'ouverture":"Orari di apertura","Indiquez les horaires exacts du salon. Exemple : 09:00 – 18:00 ou Fermé.":"Indica gli orari esatti del salone. Esempio: 09:00 – 18:00 oppure Chiuso.","LUNDI":"LUNEDÌ","MARDI":"MARTEDÌ","MERCREDI":"MERCOLEDÌ","JEUDI":"GIOVEDÌ","VENDREDI":"VENERDÌ","SAMEDI":"SABATO","DIMANCHE":"DOMENICA","Contenu avancé du salon":"Contenuti avanzati del salone","Ces informations apparaîtront dans les sections offres, équipe, avis et informations pratiques. N'indiquez que des données réelles.":"Queste informazioni appariranno nelle sezioni offerte, team, recensioni e informazioni pratiche. Inserisci solo dati reali.","AVIS CLIENTS AUTHENTIQUES":"RECENSIONI AUTENTICHE DEI CLIENTI","NOTE MOYENNE RÉELLE":"VALUTAZIONE MEDIA REALE","NOMBRE D'AVIS VÉRIFIÉS":"NUMERO DI RECENSIONI VERIFICATE","LANGUES PARLÉES":"LINGUE PARLATE","MOYENS DE PAIEMENT":"METODI DI PAGAMENTO","ACCÈS / PARKING / ACCESSIBILITÉ":"ACCESSO / PARCHEGGIO / ACCESSIBILITÀ","TITRE DE L'OFFRE":"TITOLO DELL'OFFERTA","DÉTAILS DE L'OFFRE":"DETTAGLI DELL'OFFERTA","PROGRAMME DE PARRAINAGE (FACULTATIF)":"PROGRAMMA DI PRESENTAZIONE (FACOLTATIVO)","DIAGNOSTIC / CONSULTATION":"CONSULENZA / VALUTAZIONE","POLITIQUE D'ANNULATION":"POLITICA DI CANCELLAZIONE","TITRE DU PROGRAMME FIDÉLITÉ":"TITOLO DEL PROGRAMMA FEDELTÀ","AVANTAGES ET CONDITIONS DU PROGRAMME":"VANTAGGI E CONDIZIONI DEL PROGRAMMA","Équipe & prestations personnalisées":"Team e servizi personalizzati","Photographies du salon":"Fotografie del salone","PRÉPARER LA CONFIGURATION":"PREPARA LA CONFIGURAZIONE","SAUVEGARDER LE BROUILLON":"SALVA BOZZA","REPRENDRE LE BROUILLON":"RIPRENDI BOZZA","COPIER LE CODE":"COPIA CODICE","PHOTO PRINCIPALE":"FOTO PRINCIPALE","ESPACE / PRÉSENTATION":"SPAZIO / PRESENTAZIONE","PRESTATION · ONGLES":"SERVIZIO · UNGHIE","PRESTATION · MAQUILLAGE":"SERVIZIO · TRUCCO","PRESTATION · COIFFURE":"SERVIZIO · ACCONCIATURA","ÉQUIPE · PHOTO 1":"TEAM · FOTO 1","ÉQUIPE · PHOTO 2":"TEAM · FOTO 2","ÉQUIPE · PHOTO 3":"TEAM · FOTO 3","EXPÉRIENCE / AMBIANCE":"ESPERIENZA / ATMOSFERA","GALERIE · PHOTO 1":"GALLERIA · FOTO 1","GALERIE · PHOTO 2":"GALLERIA · FOTO 2","GALERIE · PHOTO 3":"GALLERIA · FOTO 3","GALERIE · PHOTO 4":"GALLERIA · FOTO 4","GALERIE · PHOTO 5":"GALLERIA · FOTO 5"
+},
+en:{
+"OUTIL DE PERSONNALISATION":"CUSTOMIZATION TOOL","VOTRE MODÈLE · VOTRE CLIENT":"YOUR TEMPLATE · YOUR CLIENT","Personnaliser un site de salon":"Customize a salon website","Remplissez les coordonnées du nouveau salon. L’outil prépare un pack prêt à remettre à l’intégrateur : configuration, photos et guide d’installation. Aucun mot de passe n’est demandé.":"Enter the new salon’s details. The tool prepares a handover package for the integrator: configuration, photos and installation guide. No password is required.","Informations du salon":"Salon information","Les champs peuvent être modifiés pour chaque salon. Laissez vide toute information non confirmée. N’inventez jamais de note, avis, prix, offre ou qualification.":"Fields can be changed for each salon. Leave unconfirmed information blank. Never invent ratings, reviews, prices, offers or qualifications.","NOM DU SALON":"SALON NAME","SOUS-TITRE / ACTIVITÉ":"SUBTITLE / BUSINESS TYPE","LANGUE PAR DÉFAUT DU SITE":"DEFAULT WEBSITE LANGUAGE","TÉLÉPHONE":"PHONE","WHATSAPP":"WHATSAPP","ADRESSE E-MAIL":"EMAIL ADDRESS","ADRESSE DU SALON":"SALON ADDRESS","LIEN DE RÉSERVATION EN LIGNE":"ONLINE BOOKING LINK","INSTAGRAM":"INSTAGRAM","FACEBOOK":"FACEBOOK","PLAYLIST / MUSIQUE DU SALON":"SALON PLAYLIST / MUSIC","Horaires d'ouverture":"Opening hours","Indiquez les horaires exacts du salon. Exemple : 09:00 – 18:00 ou Fermé.":"Enter the salon’s exact opening hours. Example: 09:00–18:00 or Closed.","LUNDI":"MONDAY","MARDI":"TUESDAY","MERCREDI":"WEDNESDAY","JEUDI":"THURSDAY","VENDREDI":"FRIDAY","SAMEDI":"SATURDAY","DIMANCHE":"SUNDAY","Contenu avancé du salon":"Advanced salon content","Ces informations apparaîtront dans les sections offres, équipe, avis et informations pratiques. N'indiquez que des données réelles.":"This information appears in the offers, team, reviews and practical information sections. Enter real information only.","AVIS CLIENTS AUTHENTIQUES":"AUTHENTIC CUSTOMER REVIEWS","NOTE MOYENNE RÉELLE":"ACTUAL AVERAGE RATING","NOMBRE D'AVIS VÉRIFIÉS":"NUMBER OF VERIFIED REVIEWS","LANGUES PARLÉES":"LANGUAGES SPOKEN","MOYENS DE PAIEMENT":"PAYMENT METHODS","ACCÈS / PARKING / ACCESSIBILITÉ":"ACCESS / PARKING / ACCESSIBILITY","TITRE DE L'OFFRE":"OFFER TITLE","DÉTAILS DE L'OFFRE":"OFFER DETAILS","PROGRAMME DE PARRAINAGE (FACULTATIF)":"REFERRAL PROGRAM (OPTIONAL)","DIAGNOSTIC / CONSULTATION":"CONSULTATION / ASSESSMENT","POLITIQUE D'ANNULATION":"CANCELLATION POLICY","TITRE DU PROGRAMME FIDÉLITÉ":"LOYALTY PROGRAM TITLE","AVANTAGES ET CONDITIONS DU PROGRAMME":"PROGRAM BENEFITS AND CONDITIONS","Équipe & prestations personnalisées":"Team & customized services","Photographies du salon":"Salon photos","PRÉPARER LA CONFIGURATION":"PREPARE CONFIGURATION","SAUVEGARDER LE BROUILLON":"SAVE DRAFT","REPRENDRE LE BROUILLON":"RESTORE DRAFT","COPIER LE CODE":"COPY CODE","PHOTO PRINCIPALE":"MAIN PHOTO","ESPACE / PRÉSENTATION":"SPACE / INTRODUCTION","PRESTATION · ONGLES":"SERVICE · NAILS","PRESTATION · MAQUILLAGE":"SERVICE · MAKEUP","PRESTATION · COIFFURE":"SERVICE · HAIR","ÉQUIPE · PHOTO 1":"TEAM · PHOTO 1","ÉQUIPE · PHOTO 2":"TEAM · PHOTO 2","ÉQUIPE · PHOTO 3":"TEAM · PHOTO 3","EXPÉRIENCE / AMBIANCE":"EXPERIENCE / ATMOSPHERE","GALERIE · PHOTO 1":"GALLERY · PHOTO 1","GALERIE · PHOTO 2":"GALLERY · PHOTO 2","GALERIE · PHOTO 3":"GALLERY · PHOTO 3","GALERIE · PHOTO 4":"GALLERY · PHOTO 4","GALERIE · PHOTO 5":"GALLERY · PHOTO 5"
+}};
+const originals=new Map();
+function apply(lang){
+const dict=translations[lang]||{};
+document.querySelectorAll("body *").forEach(el=>{
+ if(el.children.length===0 && el.textContent.trim()){
+  if(!originals.has(el)) originals.set(el,el.textContent);
+  const base=originals.get(el).trim();
+  if(dict[base]) el.textContent=dict[base]; else el.textContent=originals.get(el);
+ }
+ ["placeholder","title","aria-label"].forEach(attr=>{
+  if(el.hasAttribute(attr)){
+   const key=el.tagName+"["+attr+"]";
+   if(!el.dataset["orig"+attr]) el.dataset["orig"+attr]=el.getAttribute(attr);
+   const v=el.dataset["orig"+attr];
+   if(lang==="it") el.setAttribute(attr,({ "Nom du salon":"Nome del salone","Ex. Bella Estetica":"Es. Bella Estetica","Rue, numéro, ville":"Via, numero, città" })[v]||v);
+   else if(lang==="en") el.setAttribute(attr,({ "Nom du salon":"Salon name","Ex. Bella Estetica":"E.g. Bella Estetica","Rue, numéro, ville":"Street, number, city" })[v]||v);
+   else el.setAttribute(attr,v);
+  }
+ });
+});
+document.documentElement.lang=lang;
+}
+const selector=document.getElementById("uiLanguage");
+selector.addEventListener("change",()=>apply(selector.value));
+})();
 </script>
 </body>
 </html>
