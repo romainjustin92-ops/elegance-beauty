@@ -378,7 +378,7 @@ const SITE_CONFIG = Object.assign({
   reviewUrl: "", reviewScore: "", reviewCount: "",
   promotionTitle: "", promotionText: "", referralText: "", diagnosticText: "",
   spokenLanguages: "", paymentMethods: "", transportInfo: "", playlistUrl: "",
-  loyaltyTitle: "Votre fidélité mérite une attention particulière.", loyaltyText: "Présentez ici les avantages réellement proposés par le salon et leurs conditions.", cancellationPolicy: "", teamMembers: [], services: [], images: {}
+  loyaltyTitle: "", loyaltyText: "", cancellationPolicy: "", teamMembers: [], services: [], images: {}
 }, window.SITE_CONFIG || {});
 document.querySelectorAll(".salon-name").forEach(el=>{el.childNodes[0].textContent=SITE_CONFIG.salonName;el.querySelector("small").textContent=SITE_CONFIG.salonSubtitle});
 document.getElementById("footerName").textContent=SITE_CONFIG.salonName+" "+SITE_CONFIG.salonSubtitle;
@@ -421,11 +421,17 @@ configureContactLink("smsButton",phone,"sms:",bookingMessage);
 configureContactLink("bookingButton",whatsapp,"https://wa.me/","Bonjour, je souhaite prendre rendez-vous. Pouvez-vous m'indiquer vos disponibilités ?");
 configureContactLink("emailButton",SITE_CONFIG.email,"mailto");
 const setText=(id,value,fallback)=>{const el=document.getElementById(id);if(el)el.textContent=value||fallback;};
-setText("promotionTitle",SITE_CONFIG.promotionTitle,"Une attention spéciale vous attend.");
-setText("promotionText",SITE_CONFIG.promotionText,"Ajoutez une offre saisonnière, une nouveauté ou un avantage ponctuel avec ses dates et conditions.");
-setText("referralText",SITE_CONFIG.referralText,"Personnalisez ici votre programme de parrainage, ses avantages et ses conditions. Supprimez cette offre si le salon n'en propose pas.");
-setText("diagnosticText",SITE_CONFIG.diagnosticText,"Précisez ici les consultations proposées, leur durée et si elles sont offertes.");
 const setOptionalText=(id,value)=>{const el=document.getElementById(id);if(!el)return;const content=String(value||"").trim();el.textContent=content;const card=el.closest("article")||el;card.hidden=!content;};
+setOptionalText("promotionTitle",SITE_CONFIG.promotionTitle);
+setOptionalText("promotionText",SITE_CONFIG.promotionText);
+setOptionalText("referralText",SITE_CONFIG.referralText);
+setOptionalText("diagnosticText",SITE_CONFIG.diagnosticText);
+const diagnosticWrap=document.querySelector(".diagnostic-wrap");
+if(diagnosticWrap)diagnosticWrap.hidden=!String(SITE_CONFIG.diagnosticText||"").trim();
+const offersSection=document.getElementById("offers");
+if(offersSection)offersSection.hidden=!offersSection.querySelector(".promo-card:not([hidden]),.referral-card:not([hidden]),.diagnostic-wrap:not([hidden])");
+const loyaltySection=document.getElementById("loyalty");
+if(loyaltySection)loyaltySection.hidden=!(String(SITE_CONFIG.loyaltyTitle||"").trim()||String(SITE_CONFIG.loyaltyText||"").trim());
 setOptionalText("spokenLanguages",SITE_CONFIG.spokenLanguages);
 setOptionalText("paymentMethods",SITE_CONFIG.paymentMethods);
 setOptionalText("transportInfo",SITE_CONFIG.transportInfo);
