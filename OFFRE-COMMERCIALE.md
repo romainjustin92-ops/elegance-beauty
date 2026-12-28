@@ -1,4 +1,4 @@
-# Offre commerciale — ÉLÉGANCE BEAUTY
+# Offres commerciales — ÉLÉGANCE BEAUTY
 
 *Document de travail — tarifs de lancement proposés, à ajuster selon le périmètre réel et le temps de travail.*
 
@@ -71,3 +71,39 @@ I prezzi sono valori iniziali da confermare. Un preventivo scritto deve specific
 - Dominio, hosting, prenotazioni e altri servizi esterni sono a pagamento separato, se necessari.
 
 **Prossimo passo:** analisi delle esigenze, preventivo scritto, approvazione dei contenuti, personalizzazione, test e consegna.
+
+---
+
+## ENGLISH
+
+### An elegant website to showcase your salon and make appointment enquiries easier
+
+ÉLÉGANCE BEAUTY is a customizable showcase website template designed for beauty salons, hair salons and beauty professionals. It presents services, a photo gallery, practical information and contact options in a layout designed for mobile devices and desktop screens.
+
+**What the template includes**
+- Customizable showcase website.
+- Salon information and service presentation.
+- Configurable photo gallery.
+- Optional sections that can be displayed when the relevant information is provided.
+- French, Italian and English interface labels for the elements currently supported.
+- A personalization assistant to prepare salon content and image files.
+
+**Two ways to work together**
+
+| Offer | Suggested launch price | Included |
+|---|---:|---|
+| Template licence | €99 | Use of the template for one website / one salon, template files and installation guide. The customer handles customization and publishing. |
+| Customized website | From €249 | Licence plus adaptation of branding, contact details, opening hours, services, links and customer-provided content. |
+| Advanced customization | From €349 | Previous offer plus integration of a larger set of photos and content, setup of additional sections supported by the template, and a delivery check. |
+| Optional maintenance | From €29/month | Small content updates and periodic checks, subject to written limits and response times. Hosting, domain and third-party services are excluded unless expressly stated. |
+
+These are suggested starting prices, not guaranteed market rates. A written quotation must specify pages/sections, languages, content, included revisions, timeline, hosting, domain, third-party fees, support and applicable taxes.
+
+**Important information before ordering**
+- The template does not include automated booking, online payments or a database.
+- Appointment enquiries sent by email are not automatic booking confirmations.
+- The customer supplies accurate business information and content they are entitled to use.
+- Legal and privacy information must be adapted to the salon's actual business and country.
+- Domain, hosting, booking subscriptions and other external services are charged separately when required.
+
+**Next step:** discuss the salon's needs, issue a written quotation, approve the content, customize the site, test and deliver.
