@@ -113,9 +113,9 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
  <div class="photo-field"><label for="photo_gallery4">GALERIE · PHOTO 4</label><input id="photo_gallery4" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo de réalisation ou du salon.</p><div class="preview" id="preview_gallery4"></div></div>
  <div class="photo-field"><label for="photo_gallery5">GALERIE · PHOTO 5</label><input id="photo_gallery5" type="file" accept="image/jpeg,image/png,image/webp"><p class="photo-help">Photo de réalisation ou du salon.</p><div class="preview" id="preview_gallery5"></div></div>
 </div>
-<div class="notice"><strong>Respect des images :</strong> les photos restent dans votre navigateur pendant la préparation. Elles ne sont pas envoyées sur un serveur. Le pack ZIP les regroupe dans le dossier photos/ afin que vous puissiez les déposer avec le site.</div>
+<div class="notice"><strong>Respect des images et confidentialité :</strong> les photos et informations restent dans ce navigateur pendant la préparation. Elles ne sont pas envoyées à ÉLÉGANCE. Le brouillon sauvegarde uniquement les champs texte sur cet appareil ; les photos devront être sélectionnées à nouveau après fermeture ou actualisation de la page.
 </div>
-<div class="actions"><button class="btn" type="button" id="generate">PRÉPARER LA CONFIGURATION</button><button class="btn secondary" type="button" id="reset">RÉINITIALISER</button></div>
+<div class="actions"><button class="btn" type="button" id="generate">PRÉPARER LA CONFIGURATION</button><button class="btn secondary" type="button" id="saveDraft">SAUVEGARDER LE BROUILLON</button><button class="btn secondary" type="button" id="restoreDraft">REPRENDRE LE BROUILLON</button><button class="btn secondary" type="button" id="reset">RÉINITIALISER</button></div>
 <div class="output" id="output">
 <h2 style="margin-top:30px">Configuration prête</h2>
 <p class="hint">Le pack ZIP contient site-config.js, les photos sélectionnées et un guide. Remplacez le fichier site-config.js du site du salon et ajoutez le dossier photos/ à la racine.</p>
@@ -179,6 +179,18 @@ function makeConfig(){
  };
 }
 function buildConfigCode(config){return "/* Configuration du site du salon — générée avec ÉLÉGANCE */\nwindow.SITE_CONFIG = "+JSON.stringify(config,null,2)+";\n";}
+const draftKey="elegance-salon-personalisation-draft-v1";
+document.getElementById("saveDraft").addEventListener("click",()=>{
+ const draft={};ids.forEach(id=>draft[id]=document.getElementById(id).value);
+ try{localStorage.setItem(draftKey,JSON.stringify(draft));alert("Brouillon enregistré sur cet appareil. Les photos ne sont pas incluses.");}
+ catch(e){alert("Impossible d'enregistrer le brouillon dans ce navigateur.");}
+});
+document.getElementById("restoreDraft").addEventListener("click",()=>{
+ try{const raw=localStorage.getItem(draftKey);if(!raw){alert("Aucun brouillon enregistré sur cet appareil.");return;}
+ const draft=JSON.parse(raw);ids.forEach(id=>{if(typeof draft[id]==="string"||typeof draft[id]==="number")document.getElementById(id).value=String(draft[id]);});
+ latestConfig=null;latestCode="";document.getElementById("output").classList.remove("show");alert("Brouillon restauré. Pensez à sélectionner de nouveau les photos.");
+ }catch(e){alert("Le brouillon enregistré ne peut pas être lu.");}
+});
 document.getElementById("generate").addEventListener("click",()=>{
  const errors=validate();if(errors.length){alert("Avant de continuer :\n\n• "+errors.join("\n• "));return;}
  latestConfig=makeConfig();latestCode=buildConfigCode(latestConfig);
@@ -219,7 +231,7 @@ document.getElementById("copy").addEventListener("click",async()=>{
  catch(e){const range=document.createRange();range.selectNodeContents(document.getElementById("code"));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);document.getElementById("copy").textContent="SÉLECTIONNÉ — COPIEZ LE TEXTE";}
 });
 document.getElementById("reset").addEventListener("click",()=>{
- ids.forEach(id=>document.getElementById(id).value="");photoKeys.forEach(key=>{const input=document.getElementById("photo_"+key);input.value="";document.getElementById("preview_"+key).replaceChildren();delete photoFiles[key];});
+ ids.forEach(id=>document.getElementById(id).value="");try{localStorage.removeItem(draftKey);}catch(e){}photoKeys.forEach(key=>{const input=document.getElementById("photo_"+key);input.value="";document.getElementById("preview_"+key).replaceChildren();delete photoFiles[key];});
  latestConfig=null;latestCode="";document.getElementById("output").classList.remove("show");document.getElementById("copy").textContent="COPIER LE CODE";
 });
 </script>
