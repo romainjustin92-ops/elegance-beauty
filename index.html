@@ -795,6 +795,8 @@ function applyLanguage(){
   if(value!==null)el.textContent=value;
  });
  document.getElementById("language").textContent=language.toUpperCase()+" · "+supportedLanguages.filter(x=>x!==language).map(x=>x.toUpperCase()).join(" · ");document.getElementById("language").setAttribute("aria-label",language==="en"?"Change language":language==="it"?"Cambia lingua":"Changer de langue");document.title=language==="en"?"Beauty Studio — Customisable salon website template":language==="it"?"Beauty Studio — Modello personalizzabile per saloni":"ÉLÉGANCE Beauty Studio — Modèle de site personnalisable";
+  document.querySelectorAll(".salon-name small").forEach(el=>{el.textContent=localizedValue(SITE_CONFIG.translations?.salonSubtitle||SITE_CONFIG.salonSubtitle,language);});
+  const footerName=document.getElementById("footerName");if(footerName)footerName.textContent=SITE_CONFIG.salonName+" "+localizedValue(SITE_CONFIG.translations?.salonSubtitle||SITE_CONFIG.salonSubtitle,language);
   const loyaltyTitle=document.getElementById("loyaltyTitle"),loyaltyText=document.getElementById("loyaltyText");
   if(loyaltyTitle)loyaltyTitle.textContent=localizedValue(SITE_CONFIG.translations?.loyaltyTitle||SITE_CONFIG.loyaltyTitle,language);
   if(loyaltyText)loyaltyText.textContent=localizedValue(SITE_CONFIG.translations?.loyaltyText||SITE_CONFIG.loyaltyText,language);
