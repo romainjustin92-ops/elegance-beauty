@@ -70,7 +70,7 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 <div class="panel content-editor"><h2>Contenu avancé du salon</h2><p class="hint">Ces informations apparaîtront dans les sections offres, équipe, avis et informations pratiques. N'indiquez que des données réelles.</p>
 <div class="grid">
 <div class="field"><label for="reviewUrl">LIEN DES AVIS (GOOGLE / PLANITY)</label><input id="reviewUrl" type="url" placeholder="https://..."></div>
-<div class="field full"><label for="testimonials">AVIS CLIENTS AUTHENTIQUES</label><textarea id="testimonials" placeholder="Citation réelle | Prénom ou anonyme | Note de 1 à 5"></textarea><span class="help">Un avis par ligne : Citation | Prénom (avec accord) | Note (1 à 5). Aucun avis fictif. Laissez vide si vous n'avez pas encore d'avis autorisés.</span></div>
+<div class="field full"><label for="testimonials">AVIS CLIENTS AUTHENTIQUES</label><textarea id="testimonials" placeholder="Avis FR | Prénom | 5 | Recensione IT | Review EN | Nome IT | Name EN"></textarea><span class="help">Un avis par ligne : Citation | Prénom (avec accord) | Note (1 à 5). Aucun avis fictif. Laissez vide si vous n'avez pas encore d'avis autorisés.</span></div>
 <div class="field full"><label for="giftText">CARTES CADEAUX / OFFRES À OFFRIR</label><textarea id="giftText" placeholder="Décrivez les cartes cadeaux ou expériences réellement proposées, leurs montants et conditions."></textarea></div>
 <div class="field"><label for="reviewScore">NOTE MOYENNE RÉELLE</label><input id="reviewScore" placeholder="Ex. 4,8"></div>
 <div class="field"><label for="reviewCount">NOMBRE D'AVIS VÉRIFIÉS</label><input id="reviewCount" placeholder="Ex. 126"></div>
@@ -84,8 +84,8 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 <div class="field"><label for="cancellationPolicy">POLITIQUE D'ANNULATION</label><textarea id="cancellationPolicy" placeholder="Conditions et délais réellement appliqués."></textarea></div>
 <div class="field"><label for="loyaltyTitle">TITRE DU PROGRAMME FIDÉLITÉ</label><input id="loyaltyTitle" placeholder="Ex. Votre fidélité est récompensée"></div><div class="field full"><label for="loyaltyText">AVANTAGES ET CONDITIONS DU PROGRAMME</label><textarea id="loyaltyText" placeholder="Décrivez uniquement les avantages réellement proposés et leurs conditions."></textarea></div>
 </div></div>
-<div class="panel content-editor"><h2>Équipe & prestations personnalisées</h2><p class="hint">Un membre par ligne : Nom | Fonction FR | Spécialités FR | Photo (URL publique facultative) | Présentation FR | Fonction IT | Fonction EN | Spécialités IT | Spécialités EN | Présentation IT | Présentation EN. Prestations : Catégorie FR | Nom FR | Durée | Prix | Description FR | Catégorie IT | Catégorie EN | Nom IT | Nom EN | Description IT | Description EN. Les champs IT/EN sont facultatifs : à défaut, le texte FR reste affiché.</p>
-<div class="field"><label for="teamData">MEMBRES DE L'ÉQUIPE</label><textarea id="teamData" rows="5" placeholder="Sofia | Fondatrice | Esthétique, soins visage | https://... | 8 ans d'expérience | Fondatrice | Founder | Estetica, viso | Beauty, skincare | 8 anni di esperienza | 8 years of experience"></textarea></div>
+<div class="panel content-editor"><h2>Équipe & prestations personnalisées</h2><p class="hint">Un membre par ligne : Nom | Fonction FR | Spécialités FR | Photo (URL publique facultative) | Présentation FR | Fonction IT | Fonction EN | Spécialités IT | Spécialités EN | Présentation IT | Présentation EN. Prestations : Catégorie FR | Nom FR | Durée | Prix | Description FR | Catégorie IT | Catégorie EN | Nom IT | Nom EN | Description IT | Description EN. Avis : Texte FR | Nom | Note 1-5 | Texte IT | Texte EN | Nom IT | Nom EN. Les champs IT/EN sont facultatifs : à défaut, le texte FR reste affiché.</p>
+<div class="field full"><label for="translationsData">TRADUCTIONS DES TEXTES PERSONNALISÉS (FACULTATIF)</label><textarea id="translationsData" rows="7" placeholder="giftText | Texte FR | Testo IT | English text&#10;promotionTitle | Offre du mois | Offerta del mese | Offer of the month&#10;promotionText | Détails FR | Dettagli IT | Offer details EN&#10;loyaltyText | Avantages FR | Vantaggi IT | Benefits EN"></textarea><p class="hint">Une ligne par champ : clé | Français | Italien | Anglais. Clés disponibles : salonSubtitle, giftText, promotionTitle, promotionText, referralText, diagnosticText, cancellationPolicy, loyaltyTitle, loyaltyText, spokenLanguages, paymentMethods, transportInfo. Les champs non renseignés gardent le texte français.</p></div><div class="field"><label for="teamData">MEMBRES DE L'ÉQUIPE</label><textarea id="teamData" rows="5" placeholder="Sofia | Fondatrice | Esthétique, soins visage | https://... | 8 ans d'expérience | Fondatrice | Founder | Estetica, viso | Beauty, skincare | 8 anni di esperienza | 8 years of experience"></textarea></div>
 <div class="field" style="margin-top:16px"><label for="serviceData">CATALOGUE DES PRESTATIONS</label><textarea id="serviceData" rows="7" placeholder="Ongles | Manucure classique | 45 min | 35 € | Soin et mise en forme | Unghie | Nails | Manicure classica | Classic manicure | Cura e limatura | Nail care and shaping"></textarea></div>
 </div>
 <div class="photo-section">
@@ -146,7 +146,7 @@ photoKeys.forEach(key=>{
   const img=document.createElement("img");img.alt=file.name;img.src=URL.createObjectURL(file);preview.appendChild(img);
  });
 });
-const ids=["salonName","salonSubtitle","defaultLanguage","phoneNumber","whatsappNumber","email","address","bookingUrl","instagramUrl","facebookUrl","playlistUrl","hours0","hours1","hours2","hours3","hours4","hours5","hours6","reviewUrl","reviewScore","reviewCount","testimonials","giftText","spokenLanguages","paymentMethods","transportInfo","promotionTitle","promotionText","referralText","diagnosticText","cancellationPolicy","loyaltyTitle","loyaltyText","teamData","serviceData"];
+const ids=["salonName","salonSubtitle","defaultLanguage","phoneNumber","whatsappNumber","email","address","bookingUrl","instagramUrl","facebookUrl","playlistUrl","hours0","hours1","hours2","hours3","hours4","hours5","hours6","reviewUrl","reviewScore","reviewCount","testimonials","giftText","spokenLanguages","paymentMethods","transportInfo","promotionTitle","promotionText","referralText","diagnosticText","cancellationPolicy","loyaltyTitle","loyaltyText","teamData","serviceData","translationsData"];
 const get=id=>document.getElementById(id).value.trim();
 const cleanPhone=value=>value.replace(/[^0-9]/g,"");
 const safeFileName=file=>{const ext=(file.name.split(".").pop()||"jpg").toLowerCase();return ["jpg","jpeg","png","webp"].includes(ext)?ext:"jpg";};
@@ -175,11 +175,12 @@ function makeConfig(){
   phoneNumber:cleanPhone(get("phoneNumber")),whatsappNumber:cleanPhone(get("whatsappNumber")),email:get("email"),address:get("address"),
   bookingUrl:get("bookingUrl"),instagramUrl:get("instagramUrl"),facebookUrl:get("facebookUrl"),playlistUrl:get("playlistUrl"),
   openingHours:Array.from({length:7},(_,i)=>get("hours"+i)),reviewUrl:get("reviewUrl"),reviewScore:get("reviewScore"),reviewCount:get("reviewCount"),
-  testimonials:get("testimonials").split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{const [text,name,rating]=line.split("|").map(x=>x.trim());return{text,name,rating};}),
+  testimonials:get("testimonials").split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{const v=line.split("|").map(x=>x.trim());const [text,name,rating,textIt,textEn,nameIt,nameEn]=v;return{text:{fr:text||"",it:textIt||text||"",en:textEn||text||""},name:{fr:name||"Cliente anonyme",it:nameIt||name||"Cliente anonima",en:nameEn||name||"Anonymous client"},rating};}),
   giftText:get("giftText"),
   spokenLanguages:get("spokenLanguages"),paymentMethods:get("paymentMethods"),transportInfo:get("transportInfo"),
   promotionTitle:get("promotionTitle"),promotionText:get("promotionText"),referralText:get("referralText"),diagnosticText:get("diagnosticText"),
   cancellationPolicy:get("cancellationPolicy"),loyaltyTitle:get("loyaltyTitle"),loyaltyText:get("loyaltyText"),
+  translations:get("translationsData").split("\n").map(line=>line.trim()).filter(Boolean).reduce((acc,line)=>{const [key,fr,it,en]=line.split("|").map(x=>x.trim());if(key&&fr)acc[key]={fr,it:it||fr,en:en||fr};return acc;},{}),
   teamMembers,services,images
  };
 }
