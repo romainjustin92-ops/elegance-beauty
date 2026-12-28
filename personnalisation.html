@@ -117,7 +117,7 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px}
 <div class="actions"><button class="btn" type="button" id="generate">PRÉPARER LA CONFIGURATION</button><button class="btn secondary" type="button" id="reset">RÉINITIALISER</button></div>
 <div class="output" id="output">
 <h2 style="margin-top:30px">Configuration prête</h2>
-<p class="hint">Copiez ce bloc. Dans index.html, remplacez l’ancien bloc SITE_CONFIG par celui-ci, puis enregistrez la modification sur GitHub.</p>
+<p class="hint">Le pack ZIP contient site-config.js, les photos sélectionnées et un guide. Remplacez le fichier site-config.js du site du salon et ajoutez le dossier photos/ à la racine.</p>
 <pre id="code"></pre>
 <div class="actions"><button class="btn" type="button" id="downloadPackage">TÉLÉCHARGER LE PACK COMPLET (.ZIP)</button><button class="btn secondary" type="button" id="downloadConfig">TÉLÉCHARGER CONFIG.JS</button><button class="btn secondary" type="button" id="copy">COPIER LE CODE</button></div>
 <div class="notice"><strong>Installation :</strong> décompressez le pack et remplacez le fichier site-config.js du site du salon par celui du pack. Déposez également le dossier photos/ à la racine du site. Publiez ensuite ces fichiers sur l’hébergement du client. Cette page ne demande aucun mot de passe et ne publie rien automatiquement.</div>
@@ -181,7 +181,15 @@ document.getElementById("generate").addEventListener("click",()=>{
  document.getElementById("output").classList.add("show");
  document.getElementById("output").scrollIntoView({behavior:"smooth",block:"start"});
 });
-function ensureConfig(){if(!latestConfig){document.getElementById("generate").click();}return !!latestConfig;}
+function prepareConfig(){
+ latestConfig=null;latestCode="";
+ const errors=validate();if(errors.length){alert("Avant de continuer :\\n\\n• "+errors.join("\\n• "));return false;}
+ latestConfig=makeConfig();latestCode=buildConfigCode(latestConfig);
+ document.getElementById("code").textContent=latestCode;
+ document.getElementById("output").classList.add("show");
+ return true;
+}
+function ensureConfig(){return prepareConfig();}
 function downloadText(name,content,type="text/javascript"){
  const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
