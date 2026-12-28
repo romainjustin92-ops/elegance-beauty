@@ -251,6 +251,62 @@ it:{
 en:{
 "OUTIL DE PERSONNALISATION":"CUSTOMIZATION TOOL","VOTRE MODÈLE · VOTRE CLIENT":"YOUR TEMPLATE · YOUR CLIENT","Personnaliser un site de salon":"Customize a salon website","Remplissez les coordonnées du nouveau salon. L’outil prépare un pack prêt à remettre à l’intégrateur : configuration, photos et guide d’installation. Aucun mot de passe n’est demandé.":"Enter the new salon’s details. The tool prepares a handover package for the integrator: configuration, photos and installation guide. No password is required.","Informations du salon":"Salon information","Les champs peuvent être modifiés pour chaque salon. Laissez vide toute information non confirmée. N’inventez jamais de note, avis, prix, offre ou qualification.":"Fields can be changed for each salon. Leave unconfirmed information blank. Never invent ratings, reviews, prices, offers or qualifications.","NOM DU SALON":"SALON NAME","SOUS-TITRE / ACTIVITÉ":"SUBTITLE / BUSINESS TYPE","LANGUE DE REPLI DU SITE":"FALLBACK WEBSITE LANGUAGE","Le site détectera d’abord la langue du navigateur (français, italien ou anglais). Cette langue sert de repli si elle n’est pas prise en charge. Le visiteur pourra toujours changer la langue manuellement.":"The site will first detect the browser language (French, Italian or English). The language selected here is the fallback if the browser language is unsupported. Visitors can always change the language manually.","TÉLÉPHONE":"PHONE","WHATSAPP":"WHATSAPP","ADRESSE E-MAIL":"EMAIL ADDRESS","ADRESSE DU SALON":"SALON ADDRESS","LIEN DE RÉSERVATION EN LIGNE":"ONLINE BOOKING LINK","INSTAGRAM":"INSTAGRAM","FACEBOOK":"FACEBOOK","PLAYLIST / MUSIQUE DU SALON":"SALON PLAYLIST / MUSIC","Horaires d'ouverture":"Opening hours","Indiquez les horaires exacts du salon. Exemple : 09:00 – 18:00 ou Fermé.":"Enter the salon’s exact opening hours. Example: 09:00–18:00 or Closed.","LUNDI":"MONDAY","MARDI":"TUESDAY","MERCREDI":"WEDNESDAY","JEUDI":"THURSDAY","VENDREDI":"FRIDAY","SAMEDI":"SATURDAY","DIMANCHE":"SUNDAY","Contenu avancé du salon":"Advanced salon content","Ces informations apparaîtront dans les sections offres, équipe, avis et informations pratiques. N'indiquez que des données réelles.":"This information appears in the offers, team, reviews and practical information sections. Enter real information only.","AVIS CLIENTS AUTHENTIQUES":"AUTHENTIC CUSTOMER REVIEWS","NOTE MOYENNE RÉELLE":"ACTUAL AVERAGE RATING","NOMBRE D'AVIS VÉRIFIÉS":"NUMBER OF VERIFIED REVIEWS","LANGUES PARLÉES":"LANGUAGES SPOKEN","MOYENS DE PAIEMENT":"PAYMENT METHODS","ACCÈS / PARKING / ACCESSIBILITÉ":"ACCESS / PARKING / ACCESSIBILITY","TITRE DE L'OFFRE":"OFFER TITLE","DÉTAILS DE L'OFFRE":"OFFER DETAILS","PROGRAMME DE PARRAINAGE (FACULTATIF)":"REFERRAL PROGRAM (OPTIONAL)","DIAGNOSTIC / CONSULTATION":"CONSULTATION / ASSESSMENT","POLITIQUE D'ANNULATION":"CANCELLATION POLICY","TITRE DU PROGRAMME FIDÉLITÉ":"LOYALTY PROGRAM TITLE","AVANTAGES ET CONDITIONS DU PROGRAMME":"PROGRAM BENEFITS AND CONDITIONS","Équipe & prestations personnalisées":"Team & customized services","Photographies du salon":"Salon photos","PRÉPARER LA CONFIGURATION":"PREPARE CONFIGURATION","SAUVEGARDER LE BROUILLON":"SAVE DRAFT","REPRENDRE LE BROUILLON":"RESTORE DRAFT","COPIER LE CODE":"COPY CODE","PHOTO PRINCIPALE":"MAIN PHOTO","ESPACE / PRÉSENTATION":"SPACE / INTRODUCTION","PRESTATION · ONGLES":"SERVICE · NAILS","PRESTATION · MAQUILLAGE":"SERVICE · MAKEUP","PRESTATION · COIFFURE":"SERVICE · HAIR","ÉQUIPE · PHOTO 1":"TEAM · PHOTO 1","ÉQUIPE · PHOTO 2":"TEAM · PHOTO 2","ÉQUIPE · PHOTO 3":"TEAM · PHOTO 3","EXPÉRIENCE / AMBIANCE":"EXPERIENCE / ATMOSPHERE","GALERIE · PHOTO 1":"GALLERY · PHOTO 1","GALERIE · PHOTO 2":"GALLERY · PHOTO 2","GALERIE · PHOTO 3":"GALLERY · PHOTO 3","GALERIE · PHOTO 4":"GALLERY · PHOTO 4","GALERIE · PHOTO 5":"GALLERY · PHOTO 5"
 }};
+
+const extraRows=[
+["Indicatif pays inclus, sans + ni espaces. Exemple Italie : 393331234567.","Prefisso internazionale incluso, senza + né spazi. Esempio Italia: 393331234567.","Include country code, without + or spaces. Example Italy: 393331234567."],
+["Peut être identique au numéro de téléphone.","Può essere uguale al numero di telefono.","May be the same as the phone number."],
+["Lien Planity ou autre plateforme. Facultatif.","Link a Planity o a un'altra piattaforma. Facoltativo.","Planity or other booking platform link. Optional."],
+["Lien externe facultatif. Vérifiez les droits et conditions du service.","Link esterno facoltativo. Verifica i diritti e le condizioni del servizio.","Optional external link. Check the service's rights and terms."],
+["LIEN DES AVIS (GOOGLE / PLANITY)","LINK RECENSIONI (GOOGLE / PLANITY)","REVIEW LINK (GOOGLE / PLANITY)"],
+["Un avis par ligne : Citation | Prénom (avec accord) | Note (1 à 5). Aucun avis fictif. Laissez vide si vous n'avez pas encore d'avis autorisés.","Una recensione per riga: Citazione | Nome (con consenso) | Voto (da 1 a 5). Non inserire recensioni inventate. Lascia vuoto se non hai ancora recensioni autorizzate.","One review per line: Quote | First name (with consent) | Rating (1 to 5). Never create fake reviews. Leave blank if you do not have authorized reviews yet."],
+["CARTES CADEAUX / OFFRES À OFFRIR","BUONI REGALO / OFFERTE REGALO","GIFT CARDS / GIFT EXPERIENCES"],
+["TRADUCTIONS DES TEXTES PERSONNALISÉS (FACULTATIF)","TRADUZIONI DEI TESTI PERSONALIZZATI (FACOLTATIVO)","CUSTOM TEXT TRANSLATIONS (OPTIONAL)"],
+["Une ligne par champ : clé | Français | Italien | Anglais. Clés disponibles : salonSubtitle, giftText, promotionTitle, promotionText, referralText, diagnosticText, cancellationPolicy, loyaltyTitle, loyaltyText, spokenLanguages, paymentMethods, transportInfo. Les champs non renseignés gardent le texte français.","Una riga per campo: chiave | Francese | Italiano | Inglese. Chiavi disponibili: salonSubtitle, giftText, promotionTitle, promotionText, referralText, diagnosticText, cancellationPolicy, loyaltyTitle, loyaltyText, spokenLanguages, paymentMethods, transportInfo. I campi non compilati mantengono il testo francese.","One line per field: key | French | Italian | English. Available keys: salonSubtitle, giftText, promotionTitle, promotionText, referralText, diagnosticText, cancellationPolicy, loyaltyTitle, loyaltyText, spokenLanguages, paymentMethods, transportInfo. Unfilled fields keep the French text."],
+["MEMBRES DE L'ÉQUIPE","MEMBRI DEL TEAM","TEAM MEMBERS"],
+["CATALOGUE DES PRESTATIONS","CATALOGO DEI SERVIZI","SERVICE CATALOGUE"],
+["Un membre par ligne : Nom | Fonction FR | Spécialités FR | Photo (URL publique facultative) | Présentation FR | Fonction IT | Fonction EN | Spécialités IT | Spécialités EN | Présentation IT | Présentation EN. Prestations : Catégorie FR | Nom FR | Durée | Prix | Description FR | Catégorie IT | Catégorie EN | Nom IT | Nom EN | Description IT | Description EN. Avis : Texte FR | Nom | Note 1-5 | Texte IT | Texte EN | Nom IT | Nom EN. Les champs IT/EN sont facultatifs : à défaut, le texte FR reste affiché.","Un membro per riga: Nome | Ruolo FR | Specialità FR | Foto (URL pubblica facoltativa) | Presentazione FR | Ruolo IT | Ruolo EN | Specialità IT | Specialità EN | Presentazione IT | Presentazione EN. Servizi: Categoria FR | Nome FR | Durata | Prezzo | Descrizione FR | Categoria IT | Categoria EN | Nome IT | Nome EN | Descrizione IT | Descrizione EN. Recensioni: Testo FR | Nome | Voto 1-5 | Testo IT | Testo EN | Nome IT | Nome EN. I campi IT/EN sono facoltativi: se vuoti, resta visibile il testo FR.","One team member per line: Name | Role FR | Specialties FR | Photo (optional public URL) | Bio FR | Role IT | Role EN | Specialties IT | Specialties EN | Bio IT | Bio EN. Services: Category FR | Name FR | Duration | Price | Description FR | Category IT | Category EN | Name IT | Name EN | Description IT | Description EN. Reviews: Text FR | Name | Rating 1-5 | Text IT | Text EN | Name IT | Name EN. IT/EN fields are optional; if blank, the French text remains visible."],
+["Ajoutez les photos authentiques fournies par le salon. Elles seront intégrées au pack téléchargeable, avec les chemins déjà configurés. Formats conseillés : JPG, PNG ou WebP. Utilisez des images nettes, autorisées par le salon et optimisées pour le web.","Aggiungi le foto autentiche fornite dal salone. Saranno incluse nel pacchetto scaricabile con i percorsi già configurati. Formati consigliati: JPG, PNG o WebP. Usa immagini nitide, autorizzate dal salone e ottimizzate per il web.","Add authentic photos supplied by the salon. They will be included in the downloadable package with paths already configured. Recommended formats: JPG, PNG or WebP. Use clear images authorized by the salon and optimized for the web."],
+["Image horizontale, idéale pour présenter le salon.","Immagine orizzontale, ideale per presentare il salone.","Landscape image, ideal for introducing the salon."],
+["Photo de l’intérieur ou de l’ambiance du salon.","Foto degli interni o dell'atmosfera del salone.","Photo of the salon interior or atmosphere."],
+["Exemple de manucure ou de soin des ongles.","Esempio di manicure o trattamento delle unghie.","Example of a manicure or nail treatment."],
+["Exemple de maquillage.","Esempio di trucco.","Example of makeup."],
+["Exemple de coiffure.","Esempio di acconciatura.","Example of a hairstyle."],
+["Portrait professionnel.","Ritratto professionale.","Professional portrait."],
+["Photo d’ambiance ou de soin.","Foto dell'atmosfera o di un trattamento.","Atmosphere or treatment photo."],
+["Photo authentique avant prestation.","Foto autentica prima del trattamento.","Authentic before-treatment photo."],
+["Photo authentique après prestation.","Foto autentica dopo il trattamento.","Authentic after-treatment photo."],
+["Photo pour la rubrique conseils.","Foto per la sezione consigli.","Photo for the tips section."],
+["Photo pour la rubrique inspiration.","Foto per la sezione ispirazione.","Photo for the inspiration section."],
+["Photo pour la rubrique bien-être.","Foto per la sezione benessere.","Photo for the wellness section."],
+["Photo de l’entrée ou de l’espace d’accueil.","Foto dell'ingresso o della reception.","Photo of the entrance or reception area."],
+["Photo de réalisation ou du salon.","Foto di un lavoro realizzato o del salone.","Photo of a completed treatment or the salon."],
+["Respect des images et confidentialité :","Uso corretto delle immagini e privacy:","Image rights and privacy:"],
+["les photos et informations restent dans ce navigateur pendant la préparation. Elles ne sont pas envoyées à ÉLÉGANCE. Le brouillon sauvegarde uniquement les champs texte sur cet appareil ; les photos devront être sélectionnées à nouveau après fermeture ou actualisation de la page.","le foto e le informazioni restano in questo browser durante la preparazione. Non vengono inviate a ÉLÉGANCE. La bozza salva solo i campi di testo su questo dispositivo; dopo aver chiuso o aggiornato la pagina, le foto dovranno essere selezionate di nuovo.","photos and information remain in this browser while you prepare the package. They are not sent to ÉLÉGANCE. The draft saves text fields only on this device; photos must be selected again after closing or refreshing the page."],
+["RÉINITIALISER","AZZERA","RESET"],
+["Configuration prête","Configurazione pronta","Configuration ready"],
+["Le pack ZIP contient site-config.js, les photos sélectionnées et un guide. Remplacez le fichier site-config.js du site du salon et ajoutez le dossier photos/ à la racine.","Il pacchetto ZIP contiene site-config.js, le foto selezionate e una guida. Sostituisci il file site-config.js del sito del salone e aggiungi la cartella photos/ nella directory principale.","The ZIP package contains site-config.js, selected photos and a guide. Replace the salon website's site-config.js file and add the photos/ folder to the root directory."],
+["TÉLÉCHARGER LE PACK COMPLET (.ZIP)","SCARICA IL PACCHETTO COMPLETO (.ZIP)","DOWNLOAD COMPLETE PACKAGE (.ZIP)"],
+["TÉLÉCHARGER CONFIG.JS","SCARICA CONFIG.JS","DOWNLOAD CONFIG.JS"],
+["TÉLÉCHARGER LES PHOTOS","SCARICA LE FOTO","DOWNLOAD PHOTOS"],
+["Installation :","Installazione:","Installation:"],
+["décompressez le pack et remplacez le fichier site-config.js du site du salon par celui du pack. Déposez également le dossier photos/ à la racine du site. Publiez ensuite ces fichiers sur l’hébergement du client. Cette page ne demande aucun mot de passe et ne publie rien automatiquement.","estrai il pacchetto e sostituisci il file site-config.js del sito del salone con quello incluso. Inserisci anche la cartella photos/ nella directory principale del sito. Pubblica quindi i file sull'hosting del cliente. Questa pagina non richiede password e non pubblica nulla automaticamente.","Unzip the package and replace the salon website's site-config.js file with the included file. Also place the photos/ folder in the website root. Then publish these files to the client's hosting. This page does not request passwords or publish anything automatically."],
+["← Voir le site modèle","← Visualizza il sito modello","← View template website"],
+["Outil interne de préparation · Modèle ÉLÉGANCE Beauty Studio","Strumento interno di preparazione · Modello ÉLÉGANCE Beauty Studio","Internal preparation tool · ÉLÉGANCE Beauty Studio template"]
+];
+for(const [fr,it,en] of extraRows){translations.it[fr]=it;translations.en[fr]=en;}
+const attributeTranslations={
+"Ex. Bella Estetica":["Es. Bella Estetica","E.g. Bella Estetica"],"Ex. Beauty & Wellness":["Es. Beauty & Wellness","E.g. Beauty & Wellness"],
+"bonjour@monsalon.it":["ciao@iltuosalone.it","hello@yoursalon.com"],"Rue, numéro, ville":["Via, numero, città","Street, number, city"],
+"https://...":["https://...","https://..."],"https://instagram.com/...":["https://instagram.com/...","https://instagram.com/..."],"https://facebook.com/...":["https://facebook.com/...","https://facebook.com/..."],
+"09:00 – 18:00":["09:00 – 18:00","09:00 – 18:00"],"Avis FR | Prénom | 5 | Recensione IT | Review EN | Nome IT | Name EN":["Recensione IT | Nome | 5 | Review EN | Nome IT | Name EN","Review EN | Name | 5 | Recensione IT | Nome IT | Name EN"],
+"Décrivez les cartes cadeaux ou expériences réellement proposées, leurs montants et conditions.":["Descrivi i buoni regalo o le esperienze realmente offerte, gli importi e le condizioni.","Describe the actual gift cards or experiences offered, including amounts and terms."],
+"Ex. 4,8":["Es. 4,8","E.g. 4.8"],"Ex. 126":["Es. 126","E.g. 126"],"Ex. Français, italien, anglais":["Es. Italiano, francese, inglese","E.g. English, French, Italian"],
+"Ex. Espèces, carte, sans contact":["Es. Contanti, carta, contactless","E.g. Cash, card, contactless"],"Ex. Parking à proximité, accès PMR...":["Es. Parcheggio nelle vicinanze, accesso disabili...","E.g. Nearby parking, accessible entrance..."],
+"Ex. Offre découverte":["Es. Offerta di benvenuto","E.g. Introductory offer"],"Dates, conditions, prix réel...":["Date, condizioni, prezzo effettivo...","Dates, terms, actual price..."],
+"Décrivez les avantages réels ou laissez vide.":["Descrivi i vantaggi effettivi o lascia vuoto.","Describe actual benefits or leave blank."],"Durée, conditions et tarif éventuel.":["Durata, condizioni ed eventuale prezzo.","Duration, terms and any applicable fee."],
+"Conditions et délais réellement appliqués.":["Condizioni e termini effettivamente applicati.","Actual cancellation terms and notice periods."],"Ex. Votre fidélité est récompensée":["Es. La tua fedeltà viene premiata","E.g. Your loyalty is rewarded"],
+"Décrivez uniquement les avantages réellement proposés et leurs conditions.":["Descrivi solo i vantaggi realmente offerti e le relative condizioni.","Describe only benefits genuinely offered and their terms."]
+};
 const originals=new Map();
 function apply(lang){
 const dict=translations[lang]||{};
@@ -265,8 +321,8 @@ document.querySelectorAll("body *").forEach(el=>{
    const key=el.tagName+"["+attr+"]";
    if(!el.dataset["orig"+attr]) el.dataset["orig"+attr]=el.getAttribute(attr);
    const v=el.dataset["orig"+attr];
-   if(lang==="it") el.setAttribute(attr,({ "Nom du salon":"Nome del salone","Ex. Bella Estetica":"Es. Bella Estetica","Rue, numéro, ville":"Via, numero, città" })[v]||v);
-   else if(lang==="en") el.setAttribute(attr,({ "Nom du salon":"Salon name","Ex. Bella Estetica":"E.g. Bella Estetica","Rue, numéro, ville":"Street, number, city" })[v]||v);
+   if(lang==="it") el.setAttribute(attr,(attributeTranslations[v]||[])[0]||v);
+   else if(lang==="en") el.setAttribute(attr,(attributeTranslations[v]||[])[1]||v);
    else el.setAttribute(attr,v);
   }
  });
@@ -274,7 +330,12 @@ document.querySelectorAll("body *").forEach(el=>{
 document.documentElement.lang=lang;
 }
 const selector=document.getElementById("uiLanguage");
-selector.addEventListener("change",()=>apply(selector.value));
+const savedLanguage=(()=>{try{return localStorage.getItem("elegance-personnalisation-language");}catch(e){return null;}})();
+const browserLanguage=(navigator.languages||[navigator.language||"fr"]).map(x=>String(x).toLowerCase().split("-")[0]).find(x=>["fr","it","en"].includes(x))||"fr";
+selector.value=["fr","it","en"].includes(savedLanguage)?savedLanguage:browserLanguage;
+selector.addEventListener("change",()=>{try{localStorage.setItem("elegance-personnalisation-language",selector.value);}catch(e){}apply(selector.value);});
+apply(selector.value);
+
 })();
 </script>
 </body>
