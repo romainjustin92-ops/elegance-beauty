@@ -270,7 +270,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:520px){.gallery{grid-template-rows:195px 145px 145px;gap:8px}}
 
 
-/* HERO IMAGE — stable sizing across FR / IT / EN */
+/* HERO IMAGE — show the complete photo consistently in FR / IT / EN */
 .hero{
   grid-template-rows:minmax(730px,auto);
   align-items:stretch;
@@ -278,10 +278,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hero-content{min-width:0}
 .hero-image{
   align-self:stretch;
+  position:relative;
   width:100%;
   height:100%;
   min-height:730px;
   overflow:hidden;
+  background:#eee7df;
 }
 .hero-image img{
   position:absolute;
@@ -289,8 +291,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   display:block;
   width:100%;
   height:100%;
-  object-fit:cover;
-  object-position:center 42%;
+  object-fit:contain;
+  object-position:center;
 }
 @media(max-width:900px){
   .hero{grid-template-rows:minmax(610px,auto)}
@@ -310,13 +312,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     inset:0;
     width:100%;
     height:100%;
-    object-fit:cover;
-    object-position:center 42%;
+    object-fit:contain;
+    object-position:center;
   }
 }
 @media(max-width:520px){
   .hero-image{aspect-ratio:4 / 3;min-height:0}
-  .hero-image img{object-fit:cover;object-position:center 42%}
+  .hero-image img{object-fit:contain;object-position:center}
 }
 
 /* Accessible opening-hours accordion: comfortable tap targets on touch screens */
